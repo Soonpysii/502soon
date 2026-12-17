@@ -71,8 +71,8 @@ namespace Soon502.Host.Services
             {
                 var uri = new Uri(
                     isDark
-                        ? "pack://application:,,,/502Soon.Host;component/Assets/502SoonMarkDark.png"
-                        : "pack://application:,,,/502Soon.Host;component/Assets/502SoonMarkLight.png",
+                        ? "pack://application:,,,/502Soon;component/Assets/502SoonMarkDark.png"
+                        : "pack://application:,,,/502Soon;component/Assets/502SoonMarkLight.png",
                     UriKind.Absolute);
                 var bmp = new BitmapImage();
                 bmp.BeginInit();

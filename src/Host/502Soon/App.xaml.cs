@@ -66,7 +66,7 @@ namespace Soon502.Host
         {
             Id = "502soon.core.host",
             Name = "502速连 核心服务",
-            Version = "1.2.0",
+            Version = "1.2.1",
             ContractApiVersion = "1.1",
             Category = "system",
             Description = "提供双模式工作台、硬件热插拔看门狗、多网卡枚举、日志与插件市场基础服务",
@@ -152,7 +152,7 @@ namespace Soon502.Host
             settings.ApplyInitial();
 
             _nicService = new WindowsNetworkInterfaceService();
-            _runtime = new HarnessRuntime(new Version(1, 2, 0), new Version(1, 1));
+            _runtime = new HarnessRuntime(new Version(1, 2, 1), new Version(1, 1));
             _watchdog = new WindowsHardwareWatchdog(_logger, _nicService, evt => _runtime.EventBus.Publish(evt));
             _pluginManager = new PluginManagerService(_runtime, json, store, _logger, appBase);
 

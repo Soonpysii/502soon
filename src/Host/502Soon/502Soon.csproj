@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
-    <AssemblyName>502Soon.Host</AssemblyName>
+    <AssemblyName>502Soon</AssemblyName>
     <RootNamespace>Soon502.Host</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\502Soon.ico</ApplicationIcon>

@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
     "contractApiVersion":  "1.1",
-    "updatedAt":  "2026-12-17 21:15:09",
-    "hostLatestVersion":  "1.2.0",
+    "updatedAt":  "2026-12-17 21:22:06",
+    "hostLatestVersion":  "1.2.1",
     "hostContractApiVersion":  "1.1",
-    "hostDownloadUrl":  "releases/502Soon-1.2.0-win-net48.zip",
-    "hostSha256":  "5b231ca844bd9905fb8c23881572d25b9edf60e866493696bbe68fb318846416",
-    "hostSizeBytes":  681315,
-    "hostReleaseNotes":  "502Soon 统一架构：全部程序集、进程、插件标识与安装目录统一为 502Soon；界面精简与关于页官网/GitHub 入口更新",
+    "hostDownloadUrl":  "releases/502Soon-1.2.1-win-net48.zip",
+    "hostSha256":  "e1948b23ec8a45c8e856e9507dbf1d20a0d1ca45b355fc0ce367e519c26248d4",
+    "hostSizeBytes":  681225,
+    "hostReleaseNotes":  "主程序可执行文件改为 502Soon.exe，移除 Host 后缀；其余 502Soon 统一架构与界面优化保持一致",
     "plugins":  [
                     {
                         "id":  "502soon.plugin.airdrop",

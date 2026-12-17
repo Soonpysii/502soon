@@ -909,13 +909,13 @@ namespace Soon502.Harness.Core.Packaging
                 ExtractZipSafely(tempZip, stageDir);
 
                 string contentRoot = stageDir;
-                if (!File.Exists(Path.Combine(contentRoot, "502Soon.Host.exe")))
+                if (!File.Exists(Path.Combine(contentRoot, "502Soon.exe")))
                 {
-                    var nested = Directory.GetDirectories(stageDir).FirstOrDefault(d => File.Exists(Path.Combine(d, "502Soon.Host.exe")));
+                    var nested = Directory.GetDirectories(stageDir).FirstOrDefault(d => File.Exists(Path.Combine(d, "502Soon.exe")));
                     if (nested != null) contentRoot = nested;
                 }
 
-                if (!File.Exists(Path.Combine(contentRoot, "502Soon.Host.exe")) ||
+                if (!File.Exists(Path.Combine(contentRoot, "502Soon.exe")) ||
                     !File.Exists(Path.Combine(contentRoot, "502Soon.UI.Kit.dll")) ||
                     !File.Exists(Path.Combine(contentRoot, "502Soon.Harness.Core.dll")))
                 {
@@ -942,7 +942,7 @@ namespace Soon502.Harness.Core.Packaging
                 throw new DirectoryNotFoundException("找不到已解压的框架更新目录。");
 
             string targetRoot = Path.GetFullPath(_appBaseDir).TrimEnd(Path.DirectorySeparatorChar);
-            string exePath = Path.Combine(targetRoot, "502Soon.Host.exe");
+            string exePath = Path.Combine(targetRoot, "502Soon.exe");
             string scriptPath = Path.Combine(Path.GetTempPath(), $"502soon-apply-update-{Guid.NewGuid():N}.ps1");
 
             string stageB64 = Convert.ToBase64String(Encoding.UTF8.GetBytes(stagedContentDir));

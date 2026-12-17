@@ -15,14 +15,14 @@ $distHostDir = Join-Path $root "dist\502SoonToolbox"
 
 Write-Host "=== [Host] Building 502速连 / 502Soon v$HostVersion (ABI v$ContractApiVersion / $Configuration) ===" -ForegroundColor Cyan
 $hostProjects = @(
-    "src\Host\502Soon.Host\502Soon.Host.csproj"
+    "src\Host\502Soon\502Soon.csproj"
 )
 foreach ($proj in $hostProjects) {
     dotnet build (Join-Path $root $proj) -c $Configuration
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $proj" }
 }
 
-$runningTarget = Get-Process -Name "502Soon.Host" -ErrorAction SilentlyContinue | Where-Object {
+$runningTarget = Get-Process -Name "502Soon" -ErrorAction SilentlyContinue | Where-Object {
     try { $_.MainModule.FileName -like "$distHostDir*" } catch { $false }
 }
 $stageOnly = $false
@@ -58,7 +58,7 @@ New-Item -ItemType Directory -Path (Join-Path $targetStageDir "builtin-plugins")
 New-Item -ItemType Directory -Path (Join-Path $targetStageDir "plugins") -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $targetStageDir "config") -Force | Out-Null
 
-$hostBin = Join-Path $root "src\Host\502Soon.Host\bin\$Configuration\net48"
+$hostBin = Join-Path $root "src\Host\502Soon\bin\$Configuration\net48"
 $legacyHostBuiltin = Join-Path $hostBin "builtin-plugins"
 if (Test-Path $legacyHostBuiltin) { Remove-Item $legacyHostBuiltin -Recurse -Force }
 
@@ -144,4 +144,4 @@ if (Test-Path $registryPath) {
     $updated | ConvertTo-Json -Depth 6 | Set-Content -Path $registryPath -Encoding UTF8
 }
 
-Write-Host ("502速连 v{0} ready: {1}\502Soon.Host.exe  ({2:N1} KB, SHA256: {3}...)" -f $HostVersion, $distHostDir, ($hostSize / 1KB), $hostSha.Substring(0, 12)) -ForegroundColor Green
+Write-Host ("502速连 v{0} ready: {1}\502Soon.exe  ({2:N1} KB, SHA256: {3}...)" -f $HostVersion, $distHostDir, ($hostSize / 1KB), $hostSha.Substring(0, 12)) -ForegroundColor Green

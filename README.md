@@ -28,7 +28,7 @@ src/
     502Soon.UI.Kit/                 主题、控件、图标与动效
     Sy.Communication/              工业通讯基础库
   Host/
-    502Soon.Host/                   WPF 主程序（双模式工作台 / 插件市场 / 设置）
+    502Soon/                       WPF 主程序（双模式工作台 / 插件市场 / 设置）
   BuiltinPlugins/                  内置工具插件（串口 / 网口）
   OfficialPlugins/                 官方工具插件（检索 / Modbus / PLC / 隔空快传等）
 tests/
@@ -60,10 +60,10 @@ dotnet test tests/502Soon.Harness.Tests/502Soon.Harness.Tests.csproj -c Release
 powershell -ExecutionPolicy Bypass -File scripts/pack-plugin-packages.ps1 -Plugin AirDrop
 
 # 打包主程序并更新 website/releases 与 website/registry.json
-powershell -ExecutionPolicy Bypass -File scripts/build-host.ps1 -Configuration Release -HostVersion 1.2.0
+powershell -ExecutionPolicy Bypass -File scripts/build-host.ps1 -Configuration Release -HostVersion 1.2.1
 ```
 
-构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.Host.exe`。
+构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`。
 
 ## 官网部署
 

@@ -93,7 +93,7 @@ workbench.OpenWindow(req);
 
 ## 四、独立构建与发版命令（框架与插件彻底分离）
 
-| 场景 | 命令 | 是否触碰 `502Soon.Host.exe` |
+| 场景 | 命令 | 是否触碰 `502Soon.exe` |
 |---|---|---|
 | 仅打包/升级**单个工具** | `powershell -ExecutionPolicy Bypass -File scripts\pack-plugin-packages.ps1 -Plugin siemens` | **否（零触碰）** |
 | 仅打包**全部官方工具** | `powershell -ExecutionPolicy Bypass -File scripts\pack-plugin-packages.ps1` | **否（零触碰）** |

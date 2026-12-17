@@ -4,7 +4,7 @@
         xmlns:wb="clr-namespace:Soon502.Host.Workbench"
         xmlns:kit="clr-namespace:Soon502.UI.Kit;assembly=502Soon.UI.Kit"
         Title="502速连"
-        Icon="pack://application:,,,/502Soon.Host;component/Assets/502Soon.ico"
+        Icon="pack://application:,,,/502Soon;component/Assets/502Soon.ico"
         Width="1360" Height="840" MinWidth="960" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" AllowsTransparency="False" ResizeMode="CanResize"
