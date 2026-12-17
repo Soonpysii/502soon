@@ -441,12 +441,30 @@ namespace Soon502.Plugin.AirDrop.Engine
             }
             catch { return; }
             if (beacon == null || string.IsNullOrWhiteSpace(beacon.InstanceId)) return;
-            if (string.Equals(beacon.InstanceId, _instanceId, StringComparison.OrdinalIgnoreCase)) return;
+            if (IsSameDeviceBeacon(beacon))
+            {
+                if (_peers.TryRemove(beacon.InstanceId, out _)) RaisePeersChanged();
+                return;
+            }
             IngestBeacon(beacon, false, null, 0);
+        }
+
+        private bool IsSameDeviceBeacon(PeerBeacon beacon)
+        {
+            if (beacon == null) return true;
+            if (string.Equals(beacon.InstanceId, _instanceId, StringComparison.OrdinalIgnoreCase)) return true;
+            return !string.IsNullOrWhiteSpace(beacon.DeviceId) &&
+                   !string.IsNullOrWhiteSpace(_deviceId) &&
+                   string.Equals(beacon.DeviceId, _deviceId, StringComparison.OrdinalIgnoreCase);
         }
 
         private void IngestBeacon(PeerBeacon beacon, bool manual, string manualIp, int manualPort)
         {
+            if (IsSameDeviceBeacon(beacon))
+            {
+                if (_peers.TryRemove(beacon.InstanceId, out _)) RaisePeersChanged();
+                return;
+            }
             if (beacon.IsLeave)
             {
                 if (_peers.TryRemove(beacon.InstanceId, out _))

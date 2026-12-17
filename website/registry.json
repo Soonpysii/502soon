@@ -1,268 +1,288 @@
 ﻿{
-    "schemaVersion": 1,
-    "contractApiVersion": "1.1",
-    "updatedAt": "2026-12-17 22:36:00",
-    "hostLatestVersion": "1.3.0",
-    "hostContractApiVersion": "1.1",
-    "hostDownloadUrl": "releases/502Soon-1.3.0-win-net48.zip",
-    "hostSha256": "6f86d83df69693dd10fdba33733f08eebd3a8e79a5eb9c5e8db9f11dd5c904f1",
-    "hostSizeBytes": 1378301,
-    "hostReleaseNotes": "新增安装版；软件默认自带串口调试、网口调试、隔空快传、网络检索 4 个内置工具，不可卸载但支持在线升级",
-    "plugins": [
-        {
-            "id": "502soon.plugin.airdrop",
-            "name": "隔空快传",
-            "version": "1.0.0",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "network",
-            "summary": "局域网自动发现与鸿蒙圆球拖拽快传，支持大文件多通道并发条带直写、海量小文件连续帧流与剪贴板秒投",
-            "author": "502Soon",
-            "iconGlyph": "radar",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.airdrop-1.0.0.spkg",
-            "sha256": "abdbc2895c5570132049a028f1567c3d4cf1f4e693a393eea769c81d4ea2638c",
-            "sizeBytes": 72398
-        },
-        {
-            "id": "502soon.plugin.eip-io",
-            "name": "EtherNet/IP I/O 调试",
-            "version": "1.0.0",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "network",
-            "summary": "ODVA EtherNet/IP Class 1 隐式循环 I/O (ForwardOpen + UDP 2222)、显式 CIP 对象读写、EDS 导入解析与阀岛/远程 IO 按位可视化调试",
-            "author": "502Soon",
-            "iconGlyph": "layers",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.eip-io-1.0.0.spkg",
-            "sha256": "d19f22171bb1478a9fe41a792072d5b7e3f153abf5070ebb4bdcc5c6b7748642",
-            "sizeBytes": 34300
-        },
-        {
-            "id": "502soon.plugin.eip-scanner",
-            "name": "EtherNet/IP 器件检索",
-            "version": "1.0.5",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "network",
-            "summary": "ODVA EtherNet/IP (UDP 44818 ListIdentity) 广播与范围扫描，支持 CIP 0xF5 在线读取与设定器件 IP/掩码/网关",
-            "author": "502Soon",
-            "iconGlyph": "network",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.eip-scanner-1.0.5.spkg",
-            "sha256": "0f0cce1a41d86c309fd119b132f6f96c37064d5dbce194aaf21a378a1a63f5d9",
-            "sizeBytes": 42050
-        },
-        {
-            "id": "502soon.plugin.inovance-eip",
-            "name": "汇川 EIP 标签",
-            "version": "1.0.0",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "plc",
-            "summary": "基于汇川官方 EIP 标签通信库 V2.0.2.9，支持多网卡绑定、Class 3 标签读写、数组/结构体对齐与多标签批量监控",
-            "author": "502Soon",
-            "iconGlyph": "IN",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.inovance-eip-1.0.0.spkg",
-            "sha256": "4e5990403962a65096acfa10b18f3d0867417b2edc29e12c6c1fdb6db69c8f04",
-            "sizeBytes": 1631744
-        },
-        {
-            "id": "502soon.plugin.ip-scanner",
-            "name": "网络检索",
-            "version": "1.0.4",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "network",
-            "summary": "局域网高速并发扫描、ARP MAC 与工控厂商识别、常用工控端口探测、收藏夹与右键插件联动",
-            "author": "502Soon",
-            "iconGlyph": "radar",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.ip-scanner-1.0.4.spkg",
-            "sha256": "abf461ac3c26b6e7eb769486d9ed2732c187cfc64b48e409f641e19b8703400b",
-            "sizeBytes": 623714
-        },
-        {
-            "id": "502soon.plugin.modbus-client",
-            "name": "Modbus 主站",
-            "version": "1.0.3",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "modbus",
-            "summary": "Modbus TCP / RTU / ASCII / RTU-Over-TCP / UDP 全协议主站调试客户端，支持多点位轮询监控与多字节序解析",
-            "author": "502Soon",
-            "iconGlyph": "activity",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.modbus-client-1.0.3.spkg",
-            "sha256": "7bcc1c83bdcc5d9c0f1920c9078b12c0cd42ab8f5d11f110dde892818c6e386a",
-            "sizeBytes": 1010708
-        },
-        {
-            "id": "502soon.plugin.modbus-server",
-            "name": "Modbus 从站",
-            "version": "1.0.2",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "modbus",
-            "summary": "Modbus TCP / RTU-Over-TCP / 串口从站仿真服务器，支持四区寄存器实时读写监控、模拟波形与报文抓包",
-            "author": "502Soon",
-            "iconGlyph": "server",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.modbus-server-1.0.2.spkg",
-            "sha256": "a31a13fb3e3b09c163baeb190ca0f99c358752733a283a0f1e9b77ee9b6c32cc",
-            "sizeBytes": 1004200
-        },
-        {
-            "id": "502soon.plugin.network",
-            "name": "网口调试",
-            "version": "1.0.3",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "comm",
-            "summary": "TCP Server/Client 与 UDP 调试助手，支持指定本机网卡绑定、多客户端管理、Keep-Alive 抗断网自愈及串口透传",
-            "author": "502Soon",
-            "iconGlyph": "ethernet-port",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.network-1.0.3.spkg",
-            "sha256": "3c42630e57a769e91f0d244d6f14cfd18c2d8006b8c0b0baffe82772e94c4d35",
-            "sizeBytes": 20936
-        },
-        {
-            "id": "502soon.plugin.plc.allenbradley",
-            "name": "罗克韦尔",
-            "version": "1.0.0",
-            "contractApiVersion": "1.0",
-            "minHostVersion": "1.0.0",
-            "category": "plc",
-            "summary": "罗克韦尔 Allen-Bradley ControlLogix / CompactLogix / Micro800 EtherNet/IP CIP 标签读写插件",
-            "author": "502Soon",
-            "iconGlyph": "AB",
-            "dependencies": [
-                "502soon.plugin.plc-core"
-            ],
-            "downloadUrl": "packages/502soon.plugin.plc.allenbradley-1.0.0.spkg",
-            "sha256": "0a793cab194d1a17b247a7ef52984e8f2c385a0a39164a0ed063e6a2d074ec26",
-            "sizeBytes": 12451
-        },
-        {
-            "id": "502soon.plugin.plc.inovance",
-            "name": "汇川",
-            "version": "1.0.0",
-            "contractApiVersion": "1.0",
-            "minHostVersion": "1.0.0",
-            "category": "plc",
-            "summary": "汇川 AM / H3U / H5U / Easy 系列上位机通讯插件",
-            "author": "502Soon",
-            "iconGlyph": "IN",
-            "dependencies": [
-                "502soon.plugin.plc-core"
-            ],
-            "downloadUrl": "packages/502soon.plugin.plc.inovance-1.0.0.spkg",
-            "sha256": "80fbdcb5ea301a65a120c2018933689604dd209742c222d1e718cd121078b0b9",
-            "sizeBytes": 11726
-        },
-        {
-            "id": "502soon.plugin.plc.keyence",
-            "name": "基恩士",
-            "version": "1.0.0",
-            "contractApiVersion": "1.0",
-            "minHostVersion": "1.0.0",
-            "category": "plc",
-            "summary": "基恩士 KV 系列 MC Binary / MC ASCII 与上位链路通讯插件",
-            "author": "502Soon",
-            "iconGlyph": "KV",
-            "dependencies": [
-                "502soon.plugin.plc-core"
-            ],
-            "downloadUrl": "packages/502soon.plugin.plc.keyence-1.0.0.spkg",
-            "sha256": "e3742608f4f87f198c8ae686da8870e25d37b0a5badd42002f10586831fccd7e",
-            "sizeBytes": 13233
-        },
-        {
-            "id": "502soon.plugin.plc.melsec",
-            "name": "三菱",
-            "version": "1.0.0",
-            "contractApiVersion": "1.0",
-            "minHostVersion": "1.0.0",
-            "category": "plc",
-            "summary": "三菱 Q/L/iQ-R/FX5U MC Binary、MC ASCII 与 A1E 上位机通讯插件",
-            "author": "502Soon",
-            "iconGlyph": "MC",
-            "dependencies": [
-                "502soon.plugin.plc-core"
-            ],
-            "downloadUrl": "packages/502soon.plugin.plc.melsec-1.0.0.spkg",
-            "sha256": "c78800ecc26e869a69e08541b91c32f2d4fa6db095b64ad979dfd61b500c73a1",
-            "sizeBytes": 10273
-        },
-        {
-            "id": "502soon.plugin.plc.omron",
-            "name": "欧姆龙",
-            "version": "1.0.0",
-            "contractApiVersion": "1.0",
-            "minHostVersion": "1.0.0",
-            "category": "plc",
-            "summary": "欧姆龙 CJ/CS/CP/NJ/NX 系列 FINS TCP、FINS UDP 与 EtherNet/IP CIP 上位机通讯插件",
-            "author": "502Soon",
-            "iconGlyph": "OM",
-            "dependencies": [
-                "502soon.plugin.plc-core"
-            ],
-            "downloadUrl": "packages/502soon.plugin.plc.omron-1.0.0.spkg",
-            "sha256": "5cb51dd735b4e11aa314b1c9929a8fb7137d4635be66ca28bdcddc4c25ac166f",
-            "sizeBytes": 11536
-        },
-        {
-            "id": "502soon.plugin.plc.siemens",
-            "name": "西门子",
-            "version": "1.0.0",
-            "contractApiVersion": "1.0",
-            "minHostVersion": "1.0.0",
-            "category": "plc",
-            "summary": "西门子 S7-200Smart / S7-300 / S7-400 / S7-1200 / S7-1500 上位机通讯插件（支持指定网卡与批量监控）",
-            "author": "502Soon",
-            "iconGlyph": "S7",
-            "dependencies": [
-                "502soon.plugin.plc-core"
-            ],
-            "downloadUrl": "packages/502soon.plugin.plc.siemens-1.0.0.spkg",
-            "sha256": "5bb9687f73b3f8c6278e315396f96a8d6024024eda0fb61c73d7fded236e954b",
-            "sizeBytes": 11641
-        },
-        {
-            "id": "502soon.plugin.plc-core",
-            "name": "PLC 核心引擎",
-            "version": "1.0.5",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "plc",
-            "summary": "所有 PLC 品牌插件共享的底层协议核心（封装 Sy.Communication 1.0 与统一抗波动调试面板框架）",
-            "author": "502Soon",
-            "iconGlyph": "cpu",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.plc-core-1.0.5.spkg",
-            "sha256": "ae5da49991fe7336de6ce7190ca7293cdeb5c83056348aeea758310da0278793",
-            "sizeBytes": 1027529
-        },
-        {
-            "id": "502soon.plugin.serial",
-            "name": "串口调试",
-            "version": "1.0.1",
-            "contractApiVersion": "1.1",
-            "minHostVersion": "1.1.0",
-            "category": "comm",
-            "summary": "RS-232 / RS-485 串口通信调试",
-            "author": "502Soon",
-            "iconGlyph": "cable",
-            "dependencies": [],
-            "downloadUrl": "packages/502soon.plugin.serial-1.0.1.spkg",
-            "sha256": "fe13a07934a80fce702bb2eb4be79144ae5666d62424297cc74be6c71aa3021a",
-            "sizeBytes": 14478
-        }
-    ],
-    "hostInstallerUrl": "releases/502Soon-Setup-1.3.0.exe",
-    "hostInstallerSha256": "9c904f4f9d0460742dd93806300626aee6bbc3514212629a4ebe73b6410a9735",
-    "hostInstallerSizeBytes": 1446912
+    "schemaVersion":  1,
+    "contractApiVersion":  "1.1",
+    "updatedAt":  "2026-12-17 22:45:18",
+    "hostLatestVersion":  "1.3.0",
+    "hostContractApiVersion":  "1.1",
+    "hostDownloadUrl":  "releases/502Soon-1.3.0-win-net48.zip",
+    "hostSha256":  "11604ef3d3b1a5ba6523e54198ddd9f5cc10a04c14abc0dd8c5842cb0156346a",
+    "hostSizeBytes":  1379687,
+    "hostReleaseNotes":  "新增安装版；默认自带串口调试、网口调试、隔空快传、网络检索 4 个内置工具（不可卸载，支持在线升级）；隔空快传连接升级为渐变光桥、流动数据脉冲与链路信息胶囊",
+    "hostInstallerUrl":  "releases/502Soon-Setup-1.3.0.exe",
+    "hostInstallerSha256":  "f9d7c69f14221a21c8c9427b37bdd69c0ee532af0dc089d9c4975af38bf740d2",
+    "hostInstallerSizeBytes":  1448448,
+    "plugins":  [
+                    {
+                        "id":  "502soon.plugin.airdrop",
+                        "name":  "隔空快传",
+                        "version":  "1.0.1",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "network",
+                        "summary":  "局域网自动发现与鸿蒙圆球拖拽快传，支持大文件多通道并发条带直写、海量小文件连续帧流与剪贴板秒投",
+                        "author":  "502Soon",
+                        "iconGlyph":  "radar",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.airdrop-1.0.1.spkg",
+                        "sha256":  "23bc7fdf21dc300d1fa5911a52e35652b49c7017f068e2b53b996d13f61e0bed",
+                        "sizeBytes":  74229
+                    },
+                    {
+                        "id":  "502soon.plugin.eip-io",
+                        "name":  "EtherNet/IP I/O 调试",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "network",
+                        "summary":  "ODVA EtherNet/IP Class 1 隐式循环 I/O (ForwardOpen + UDP 2222)、显式 CIP 对象读写、EDS 导入解析与阀岛/远程 IO 按位可视化调试",
+                        "author":  "502Soon",
+                        "iconGlyph":  "layers",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.eip-io-1.0.0.spkg",
+                        "sha256":  "d19f22171bb1478a9fe41a792072d5b7e3f153abf5070ebb4bdcc5c6b7748642",
+                        "sizeBytes":  34300
+                    },
+                    {
+                        "id":  "502soon.plugin.eip-scanner",
+                        "name":  "EtherNet/IP 器件检索",
+                        "version":  "1.0.5",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "network",
+                        "summary":  "ODVA EtherNet/IP (UDP 44818 ListIdentity) 广播与范围扫描，支持 CIP 0xF5 在线读取与设定器件 IP/掩码/网关",
+                        "author":  "502Soon",
+                        "iconGlyph":  "network",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.eip-scanner-1.0.5.spkg",
+                        "sha256":  "0f0cce1a41d86c309fd119b132f6f96c37064d5dbce194aaf21a378a1a63f5d9",
+                        "sizeBytes":  42050
+                    },
+                    {
+                        "id":  "502soon.plugin.inovance-eip",
+                        "name":  "汇川 EIP 标签",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "plc",
+                        "summary":  "基于汇川官方 EIP 标签通信库 V2.0.2.9，支持多网卡绑定、Class 3 标签读写、数组/结构体对齐与多标签批量监控",
+                        "author":  "502Soon",
+                        "iconGlyph":  "IN",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.inovance-eip-1.0.0.spkg",
+                        "sha256":  "4e5990403962a65096acfa10b18f3d0867417b2edc29e12c6c1fdb6db69c8f04",
+                        "sizeBytes":  1631744
+                    },
+                    {
+                        "id":  "502soon.plugin.ip-scanner",
+                        "name":  "网络检索",
+                        "version":  "1.0.4",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "network",
+                        "summary":  "局域网高速并发扫描、ARP MAC 与工控厂商识别、常用工控端口探测、收藏夹与右键插件联动",
+                        "author":  "502Soon",
+                        "iconGlyph":  "radar",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.ip-scanner-1.0.4.spkg",
+                        "sha256":  "abf461ac3c26b6e7eb769486d9ed2732c187cfc64b48e409f641e19b8703400b",
+                        "sizeBytes":  623714
+                    },
+                    {
+                        "id":  "502soon.plugin.modbus-client",
+                        "name":  "Modbus 主站",
+                        "version":  "1.0.3",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "modbus",
+                        "summary":  "Modbus TCP / RTU / ASCII / RTU-Over-TCP / UDP 全协议主站调试客户端，支持多点位轮询监控与多字节序解析",
+                        "author":  "502Soon",
+                        "iconGlyph":  "activity",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.modbus-client-1.0.3.spkg",
+                        "sha256":  "7bcc1c83bdcc5d9c0f1920c9078b12c0cd42ab8f5d11f110dde892818c6e386a",
+                        "sizeBytes":  1010708
+                    },
+                    {
+                        "id":  "502soon.plugin.modbus-server",
+                        "name":  "Modbus 从站",
+                        "version":  "1.0.2",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "modbus",
+                        "summary":  "Modbus TCP / RTU-Over-TCP / 串口从站仿真服务器，支持四区寄存器实时读写监控、模拟波形与报文抓包",
+                        "author":  "502Soon",
+                        "iconGlyph":  "server",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.modbus-server-1.0.2.spkg",
+                        "sha256":  "a31a13fb3e3b09c163baeb190ca0f99c358752733a283a0f1e9b77ee9b6c32cc",
+                        "sizeBytes":  1004200
+                    },
+                    {
+                        "id":  "502soon.plugin.network",
+                        "name":  "网口调试",
+                        "version":  "1.0.3",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "comm",
+                        "summary":  "TCP Server/Client 与 UDP 调试助手，支持指定本机网卡绑定、多客户端管理、Keep-Alive 抗断网自愈及串口透传",
+                        "author":  "502Soon",
+                        "iconGlyph":  "ethernet-port",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.network-1.0.3.spkg",
+                        "sha256":  "3c42630e57a769e91f0d244d6f14cfd18c2d8006b8c0b0baffe82772e94c4d35",
+                        "sizeBytes":  20936
+                    },
+                    {
+                        "id":  "502soon.plugin.plc.allenbradley",
+                        "name":  "罗克韦尔",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.0",
+                        "minHostVersion":  "1.0.0",
+                        "category":  "plc",
+                        "summary":  "罗克韦尔 Allen-Bradley ControlLogix / CompactLogix / Micro800 EtherNet/IP CIP 标签读写插件",
+                        "author":  "502Soon",
+                        "iconGlyph":  "AB",
+                        "dependencies":  [
+                                             "502soon.plugin.plc-core"
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc.allenbradley-1.0.0.spkg",
+                        "sha256":  "0a793cab194d1a17b247a7ef52984e8f2c385a0a39164a0ed063e6a2d074ec26",
+                        "sizeBytes":  12451
+                    },
+                    {
+                        "id":  "502soon.plugin.plc.inovance",
+                        "name":  "汇川",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.0",
+                        "minHostVersion":  "1.0.0",
+                        "category":  "plc",
+                        "summary":  "汇川 AM / H3U / H5U / Easy 系列上位机通讯插件",
+                        "author":  "502Soon",
+                        "iconGlyph":  "IN",
+                        "dependencies":  [
+                                             "502soon.plugin.plc-core"
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc.inovance-1.0.0.spkg",
+                        "sha256":  "80fbdcb5ea301a65a120c2018933689604dd209742c222d1e718cd121078b0b9",
+                        "sizeBytes":  11726
+                    },
+                    {
+                        "id":  "502soon.plugin.plc.keyence",
+                        "name":  "基恩士",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.0",
+                        "minHostVersion":  "1.0.0",
+                        "category":  "plc",
+                        "summary":  "基恩士 KV 系列 MC Binary / MC ASCII 与上位链路通讯插件",
+                        "author":  "502Soon",
+                        "iconGlyph":  "KV",
+                        "dependencies":  [
+                                             "502soon.plugin.plc-core"
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc.keyence-1.0.0.spkg",
+                        "sha256":  "e3742608f4f87f198c8ae686da8870e25d37b0a5badd42002f10586831fccd7e",
+                        "sizeBytes":  13233
+                    },
+                    {
+                        "id":  "502soon.plugin.plc.melsec",
+                        "name":  "三菱",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.0",
+                        "minHostVersion":  "1.0.0",
+                        "category":  "plc",
+                        "summary":  "三菱 Q/L/iQ-R/FX5U MC Binary、MC ASCII 与 A1E 上位机通讯插件",
+                        "author":  "502Soon",
+                        "iconGlyph":  "MC",
+                        "dependencies":  [
+                                             "502soon.plugin.plc-core"
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc.melsec-1.0.0.spkg",
+                        "sha256":  "c78800ecc26e869a69e08541b91c32f2d4fa6db095b64ad979dfd61b500c73a1",
+                        "sizeBytes":  10273
+                    },
+                    {
+                        "id":  "502soon.plugin.plc.omron",
+                        "name":  "欧姆龙",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.0",
+                        "minHostVersion":  "1.0.0",
+                        "category":  "plc",
+                        "summary":  "欧姆龙 CJ/CS/CP/NJ/NX 系列 FINS TCP、FINS UDP 与 EtherNet/IP CIP 上位机通讯插件",
+                        "author":  "502Soon",
+                        "iconGlyph":  "OM",
+                        "dependencies":  [
+                                             "502soon.plugin.plc-core"
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc.omron-1.0.0.spkg",
+                        "sha256":  "5cb51dd735b4e11aa314b1c9929a8fb7137d4635be66ca28bdcddc4c25ac166f",
+                        "sizeBytes":  11536
+                    },
+                    {
+                        "id":  "502soon.plugin.plc.siemens",
+                        "name":  "西门子",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.0",
+                        "minHostVersion":  "1.0.0",
+                        "category":  "plc",
+                        "summary":  "西门子 S7-200Smart / S7-300 / S7-400 / S7-1200 / S7-1500 上位机通讯插件（支持指定网卡与批量监控）",
+                        "author":  "502Soon",
+                        "iconGlyph":  "S7",
+                        "dependencies":  [
+                                             "502soon.plugin.plc-core"
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc.siemens-1.0.0.spkg",
+                        "sha256":  "5bb9687f73b3f8c6278e315396f96a8d6024024eda0fb61c73d7fded236e954b",
+                        "sizeBytes":  11641
+                    },
+                    {
+                        "id":  "502soon.plugin.plc-core",
+                        "name":  "PLC 核心引擎",
+                        "version":  "1.0.5",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "plc",
+                        "summary":  "所有 PLC 品牌插件共享的底层协议核心（封装 Sy.Communication 1.0 与统一抗波动调试面板框架）",
+                        "author":  "502Soon",
+                        "iconGlyph":  "cpu",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.plc-core-1.0.5.spkg",
+                        "sha256":  "ae5da49991fe7336de6ce7190ca7293cdeb5c83056348aeea758310da0278793",
+                        "sizeBytes":  1027529
+                    },
+                    {
+                        "id":  "502soon.plugin.serial",
+                        "name":  "串口调试",
+                        "version":  "1.0.1",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "comm",
+                        "summary":  "RS-232 / RS-485 串口通信调试",
+                        "author":  "502Soon",
+                        "iconGlyph":  "cable",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.serial-1.0.1.spkg",
+                        "sha256":  "fe13a07934a80fce702bb2eb4be79144ae5666d62424297cc74be6c71aa3021a",
+                        "sizeBytes":  14478
+                    }
+                ]
 }

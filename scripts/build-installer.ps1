@@ -1,6 +1,6 @@
 ﻿param(
     [string]$Configuration = "Release",
-    [string]$HostVersion = "1.3.0",
+    [string]$HostVersion = "1.3.1",
     [string]$ContractApiVersion = "1.1",
     [string]$ReleaseNotes = "新增安装版；软件默认自带串口调试、网口调试、隔空快传、网络检索 4 个内置工具，不可卸载但支持在线升级"
 )
@@ -16,10 +16,11 @@ $payloadPath = Join-Path $setupProjDir "payload.zip"
 & (Join-Path $PSScriptRoot "build-host.ps1") -Configuration $Configuration -HostVersion $HostVersion -ContractApiVersion $ContractApiVersion -Clean -ReleaseNotes $ReleaseNotes
 if ($LASTEXITCODE -ne 0) { throw "build-host failed" }
 
-if (-not (Test-Path $distDir)) { throw "Distribution directory not found: $distDir" }
+# Use the clean portable release zip as installer payload (never include local dist config/plugins)
+$hostZipPath = Join-Path $releasesDir "502Soon-$HostVersion-win-net48.zip"
+if (-not (Test-Path $hostZipPath)) { throw "Host package not found: $hostZipPath" }
 if (Test-Path $payloadPath) { Remove-Item $payloadPath -Force }
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($distDir, $payloadPath)
+Copy-Item $hostZipPath $payloadPath -Force
 
 $ver4 = "$HostVersion.0"
 $setupProj = Join-Path $setupProjDir "502Soon.Setup.csproj"

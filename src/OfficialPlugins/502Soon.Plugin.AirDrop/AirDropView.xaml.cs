@@ -40,7 +40,7 @@ namespace Soon502.Plugin.AirDrop
         {
             Id = "502soon.plugin.airdrop",
             Name = "隔空快传",
-            Version = "1.0.0",
+            Version = "1.0.1",
             ContractApiVersion = "1.1",
             MinHostVersion = "1.1.0",
             Category = "network",
@@ -134,6 +134,9 @@ namespace Soon502.Plugin.AirDrop
         private CancellationTokenSource _activeSendCts;
         private DispatcherTimer _rippleTimer;
         private double _ripplePhase;
+        private readonly Ellipse[] _linkPulses;
+        private OrbVisual _linkVisual;
+        private double _linkPhase;
 
         public void OnActivated() { }
         public void OnDeactivated() { }
@@ -154,6 +157,11 @@ namespace Soon502.Plugin.AirDrop
         public AirDropView(IHarnessContext scope)
         {
             InitializeComponent();
+            _linkPulses = new[] { LinkPulse0, LinkPulse1, LinkPulse2, LinkPulse3 };
+            foreach (var pulse in _linkPulses)
+            {
+                pulse.Effect = new DropShadowEffect { BlurRadius = 12, ShadowDepth = 0, Opacity = 0.9, Color = Colors.White };
+            }
             _scope = scope;
             IWorkbenchService workbenchService;
             scope.TryGet(ServiceKeys.Workbench, out workbenchService);
@@ -332,6 +340,18 @@ namespace Soon502.Plugin.AirDrop
             SelfRipple2.Stroke = accent;
         }
 
+        private void OnDeviceNameTextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!_uiReady) return;
+            string value = (TxtDeviceName.Text ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(value) || value == _deviceName) return;
+            _deviceName = value;
+            try { _store?.Save("airdrop-device-name", _deviceName); } catch { }
+            _client?.UpdateDeviceName(_deviceName);
+            _discovery?.UpdateDeviceInfo(_deviceName, GetSelectedNicFilter());
+            TxtSelfName.Text = _deviceName;
+        }
+
         private void OnDeviceNameLostFocus(object sender, RoutedEventArgs e)
         {
             ApplyDeviceName();
@@ -388,6 +408,7 @@ namespace Soon502.Plugin.AirDrop
             _ripplePhase = (_ripplePhase + 0.012) % 1.0;
             SetRipple(SelfRipple1, cx, cy, _ripplePhase);
             SetRipple(SelfRipple2, cx, cy, (_ripplePhase + 0.5) % 1.0);
+            UpdateLinkAnimation();
         }
 
         private static void SetRipple(Ellipse el, double cx, double cy, double phase)
@@ -482,43 +503,194 @@ namespace Soon502.Plugin.AirDrop
         {
             double w = OrbCanvas.ActualWidth;
             double h = OrbCanvas.ActualHeight;
+            foreach (var orb in _orbs.Values)
+            {
+                if (orb.MetaText != null) orb.MetaText.Visibility = Visibility.Visible;
+            }
             if (w <= 1 || h <= 1)
             {
-                LinkLine.Visibility = Visibility.Collapsed;
-                DragLine.Visibility = Visibility.Collapsed;
+                HideLinkVisuals();
                 return;
             }
             double cx = w / 2.0;
             double cy = h / 2.0;
 
             PeerNode target = _dragHoverPeer ?? FindTransferringPeer() ?? _selectedPeer;
-            if (target != null && _orbs.TryGetValue(target.InstanceId, out var visual))
+            OrbVisual visual = null;
+            if (target != null) _orbs.TryGetValue(target.InstanceId, out visual);
+            if (visual == null)
             {
-                Point p = GetOrbCenter(visual);
-                LinkLine.X1 = cx;
-                LinkLine.Y1 = cy;
-                LinkLine.X2 = p.X;
-                LinkLine.Y2 = p.Y;
-                LinkLine.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                LinkLine.Visibility = Visibility.Collapsed;
+                HideLinkVisuals();
+                return;
             }
 
-            if (_dragHoverPeer != null && _orbs.TryGetValue(_dragHoverPeer.InstanceId, out var dragVisual))
+            Point p = GetOrbCenter(visual);
+            double dx = p.X - cx;
+            double dy = p.Y - cy;
+            double dist = Math.Sqrt(dx * dx + dy * dy);
+            const double OrbLinkRadius = 58.0;
+            if (dist <= OrbLinkRadius * 2.0 + 8.0)
             {
-                Point p = GetOrbCenter(dragVisual);
-                DragLine.X1 = cx;
-                DragLine.Y1 = cy;
-                DragLine.X2 = p.X;
-                DragLine.Y2 = p.Y;
-                DragLine.Visibility = Visibility.Visible;
+                HideLinkVisuals();
+                return;
             }
+            double ux = dx / dist;
+            double uy = dy / dist;
+            Point start = new Point(cx + ux * OrbLinkRadius, cy + uy * OrbLinkRadius);
+            Point end = new Point(p.X - ux * OrbLinkRadius, p.Y - uy * OrbLinkRadius);
+
+            LinkGlowLine.X1 = LinkCoreLine.X1 = start.X;
+            LinkGlowLine.Y1 = LinkCoreLine.Y1 = start.Y;
+            LinkGlowLine.X2 = LinkCoreLine.X2 = end.X;
+            LinkGlowLine.Y2 = LinkCoreLine.Y2 = end.Y;
+
+            Color selfColor = GetOrbAccentColor(SelfOrb.BorderBrush, Color.FromRgb(0x2F, 0x80, 0xED));
+            Color peerColor = GetOrbAccentColor(visual.AccentBrush, Color.FromRgb(0x0F, 0x8A, 0x8A));
+            var gradient = new LinearGradientBrush
+            {
+                MappingMode = BrushMappingMode.Absolute,
+                StartPoint = start,
+                EndPoint = end
+            };
+            gradient.GradientStops.Add(new GradientStop(BlendColor(selfColor, Colors.White, 0.25), 0.0));
+            gradient.GradientStops.Add(new GradientStop(selfColor, 0.28));
+            gradient.GradientStops.Add(new GradientStop(peerColor, 0.72));
+            gradient.GradientStops.Add(new GradientStop(BlendColor(peerColor, Colors.White, 0.20), 1.0));
+            gradient.Freeze();
+            LinkGlowLine.Stroke = gradient;
+            LinkCoreLine.Stroke = gradient;
+            LinkGlowLine.Visibility = Visibility.Visible;
+            LinkCoreLine.Visibility = Visibility.Visible;
+
+            visual.MetaText.Visibility = Visibility.Collapsed;
+            string badgeText;
+            if (_dragHoverPeer != null)
+                badgeText = "松开发送";
+            else if (visual.Transferring && !string.IsNullOrEmpty(visual.SpeedText))
+                badgeText = visual.Ring.IsIndeterminate ? visual.SpeedText : visual.SpeedText + " · " + Math.Round(visual.Ring.Progress * 100.0) + "%";
             else
+                badgeText = visual.Peer.LinkLabel;
+            TxtLinkBadge.Text = badgeText;
+            TxtLinkGlyph.Foreground = visual.AccentBrush;
+            var badgeBorder = new SolidColorBrush(Color.FromArgb(150, peerColor.R, peerColor.G, peerColor.B));
+            badgeBorder.Freeze();
+            LinkBadge.BorderBrush = badgeBorder;
+            LinkBadge.Visibility = Visibility.Visible;
+            LinkBadge.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double midX = (start.X + end.X) / 2.0;
+            double midY = (start.Y + end.Y) / 2.0;
+            double bw = LinkBadge.DesiredSize.Width;
+            double bh = LinkBadge.DesiredSize.Height;
+            if (bw <= 0) bw = 92.0;
+            if (bh <= 0) bh = 26.0;
+            // Place the link chip beside the beam (perpendicular offset) so the glowing gradient + flowing pulses stay visible.
+            double nx = -uy;
+            double ny = ux;
+            double badgeGap = 14.0;
+            double badgeCenterX = midX + nx * (bw / 2.0 + badgeGap);
+            double badgeCenterY = midY + ny * (bh / 2.0 + badgeGap);
+            if (!LinkBadgeFits(badgeCenterX, badgeCenterY, bw, bh, w, h))
             {
-                DragLine.Visibility = Visibility.Collapsed;
+                badgeCenterX = midX - nx * (bw / 2.0 + badgeGap);
+                badgeCenterY = midY - ny * (bh / 2.0 + badgeGap);
             }
+            if (!LinkBadgeFits(badgeCenterX, badgeCenterY, bw, bh, w, h))
+            {
+                badgeCenterX = midX;
+                badgeCenterY = midY;
+            }
+            Canvas.SetLeft(LinkBadge, badgeCenterX - bw / 2.0);
+            Canvas.SetTop(LinkBadge, badgeCenterY - bh / 2.0);
+
+            Color glowColor = BlendColor(peerColor, Colors.White, 0.25);
+            Color pulseFillColor = BlendColor(peerColor, Colors.White, 0.55);
+            var pulseFill = new SolidColorBrush(pulseFillColor);
+            pulseFill.Freeze();
+            foreach (var pulse in _linkPulses)
+            {
+                pulse.Visibility = Visibility.Visible;
+                pulse.Fill = pulseFill;
+                var effect = pulse.Effect as DropShadowEffect;
+                if (effect != null)
+                {
+                    effect.Color = peerColor;
+                    effect.BlurRadius = 11;
+                    effect.Opacity = 0.85;
+                }
+            }
+            if (!ReferenceEquals(_linkVisual, visual)) _linkPhase = 0.0;
+            _linkVisual = visual;
+            UpdateLinkPulses();
+        }
+
+        private void HideLinkVisuals()
+        {
+            LinkGlowLine.Visibility = Visibility.Collapsed;
+            LinkCoreLine.Visibility = Visibility.Collapsed;
+            LinkBadge.Visibility = Visibility.Collapsed;
+            foreach (var pulse in _linkPulses)
+            {
+                pulse.Visibility = Visibility.Collapsed;
+                pulse.Opacity = 0;
+            }
+            _linkVisual = null;
+        }
+
+        private void UpdateLinkAnimation()
+        {
+            if (_linkVisual == null || LinkCoreLine.Visibility != Visibility.Visible) return;
+            double step = (_linkVisual.Transferring || _dragHoverPeer != null) ? 0.026 : 0.011;
+            _linkPhase = (_linkPhase + step) % 1.0;
+            LinkGlowLine.Opacity = 0.11 + 0.05 * (0.5 + 0.5 * Math.Sin(_ripplePhase * Math.PI * 2.0));
+            UpdateLinkPulses();
+        }
+
+        private void UpdateLinkPulses()
+        {
+            if (_linkVisual == null || LinkCoreLine.Visibility != Visibility.Visible) return;
+            double x1 = LinkCoreLine.X1;
+            double y1 = LinkCoreLine.Y1;
+            double x2 = LinkCoreLine.X2;
+            double y2 = LinkCoreLine.Y2;
+            int count = _linkPulses.Length;
+            for (int i = 0; i < count; i++)
+            {
+                double t = (_linkPhase + i / (double)count) % 1.0;
+                double pos = (i % 2 == 0) ? t : 1.0 - t;
+                var pulse = _linkPulses[i];
+                double size = (i % 2 == 0) ? 7.5 : 5.5;
+                pulse.Width = size;
+                pulse.Height = size;
+                double x = x1 + (x2 - x1) * pos;
+                double y = y1 + (y2 - y1) * pos;
+                Canvas.SetLeft(pulse, x - size / 2.0);
+                Canvas.SetTop(pulse, y - size / 2.0);
+                double fade = Math.Sin(Math.PI * pos);
+                pulse.Opacity = 0.15 + 0.85 * Math.Max(0.0, fade);
+            }
+        }
+
+        private static bool LinkBadgeFits(double cx, double cy, double bw, double bh, double canvasW, double canvasH)
+        {
+            const double pad = 8.0;
+            return cx - bw / 2.0 >= pad && cy - bh / 2.0 >= pad &&
+                   cx + bw / 2.0 <= canvasW - pad && cy + bh / 2.0 <= canvasH - pad;
+        }
+
+        private static Color GetOrbAccentColor(Brush brush, Color fallback)
+        {
+            var solid = brush as SolidColorBrush;
+            return solid != null ? solid.Color : fallback;
+        }
+
+        private static Color BlendColor(Color a, Color b, double amount)
+        {
+            if (amount < 0) amount = 0;
+            if (amount > 1) amount = 1;
+            return Color.FromRgb(
+                (byte)Math.Round(a.R + (b.R - a.R) * amount),
+                (byte)Math.Round(a.G + (b.G - a.G) * amount),
+                (byte)Math.Round(a.B + (b.B - a.B) * amount));
         }
 
         private PeerNode FindTransferringPeer()

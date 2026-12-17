@@ -1,7 +1,7 @@
 ﻿{
   "id": "502soon.plugin.airdrop",
   "name": "隔空快传",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "contractApiVersion": "1.1",
   "minHostVersion": "1.1.0",
   "category": "network",

@@ -11,13 +11,13 @@
 
 <p align="center">
   <a href="https://soonpysii.com/"><img src="https://img.shields.io/badge/Website-soonpysii.com-F5B400?style=flat-square" alt="Website" /></a>
-  <a href="https://github.com/Soonpysii/502soon/releases/tag/v1.2.2"><img src="https://img.shields.io/badge/Version-v1.2.2-38B275?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Soonpysii/502soon/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Version-v1.3.0-38B275?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D6?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?style=flat-square" alt=".NET Framework 4.8" />
   <img src="https://img.shields.io/badge/Plugin%20ABI-v1.1-38BDF8?style=flat-square" alt="ABI v1.1" />
 </p>
 
-**502速连（502Soon）** 是一款面向工业自动化与电气现场调试的轻量级 Windows 工具箱，基于 **.NET Framework 4.8 WPF** 构建，免安装运行库、绿色便携、插件化热加载。主程序压缩包仅约 **0.65 MB**，将串口 / 网口调试、设备检索、Modbus、EtherNet/IP 与六大 PLC 品牌上位机整合进同一个工作台 —— 现场电脑解压即用，内网离线也能用。
+**502速连（502Soon）** 是一款面向工业自动化与电气现场调试的轻量级 Windows 工具箱，基于 **.NET Framework 4.8 WPF** 构建，提供 **安装版** 与 **绿色便携版** 两种分发方式，免安装运行库、插件化热加载。安装版约 **1.38 MB**、便携版约 **1.32 MB**，默认自带串口调试、网口调试、隔空快传、网络检索 **4 个内置工具**，将设备检索、Modbus、EtherNet/IP 与六大 PLC 品牌上位机整合进同一个工作台 —— 现场电脑安装或解压即用，内网离线也能用。
 
 - 官网：<https://soonpysii.com/> ｜ English：<https://soonpysii.com/en/>
 - 使用文档：<https://soonpysii.com/docs/> ｜ English：<https://soonpysii.com/en/docs/>
@@ -27,9 +27,9 @@
 
 ## 为什么选择 502速连
 
-- **很小**：主程序约 0.65 MB 绿色压缩包，免安装、免额外运行库（Windows 10 / 11 自带 .NET Framework 4.8）。
-- **很全**：16 个官方插件覆盖串口 / 网口调试、网络检索、Modbus 主站 / 从站、EtherNet/IP 检索与 I/O 调试、六大 PLC 品牌上位机与隔空快传。
-- **都能用上**：ABI v1.1 插件契约、在线插件市场与 `.spkg` 离线导入；无外网产线也能按需安装，插件独立启停。
+- **很小**：安装版约 1.38 MB，便携版约 1.32 MB，免安装额外运行库（Windows 10 / 11 自带 .NET Framework 4.8）。
+- **很全**：默认自带 4 个内置工具（串口调试 / 网口调试 / 隔空快传 / 网络检索，不可卸载、支持在线升级），另有 12 个官方插件可按需安装，共 16 个插件覆盖 Modbus 主站 / 从站、EtherNet/IP 检索与 I/O 调试、六大 PLC 品牌上位机等。
+- **都能用上**：ABI v1.1 插件契约、在线插件市场与 `.spkg` 离线导入；无外网产线也能按需安装；默认内置 4 个工具不可卸载但可在线升级。
 - **工作台体验**：分页 / 多窗口双模式、自动阶梯宫格（1 / 4 / 6 / 9 窗）、五套内置主题、系统诊断与硬件事件流。
 - **现场优先**：指定网卡绑定、CIP 在线改 IP、EDS 解析、Modbus 四区寄存器与报文抓包、Keep-Alive 断网自愈。
 
@@ -80,13 +80,14 @@
 
 ### 工作台与插件生态
 
+- **默认自带 4 个内置工具**：串口调试、网口调试、隔空快传、网络检索，安装后即可使用；不可卸载，可在有新版本时在线升级。
 - **分页 / 多窗口**双模式与 1 / 4 / 6 / 9 窗自动阶梯宫格；五套内置主题（Light / Warm / Dark / Zinc / Claude）。
-- 官方插件市场一键安装与升级，`.spkg` 单文件离线导入，适配无外网产线；ABI v1.1 长期兼容，插件可独立启停与版本回滚。
+- 官方插件市场一键安装与升级，`.spkg` 单文件离线导入，适配无外网产线；ABI v1.1 长期兼容。
 - 内置系统诊断与硬件事件流，便于现场定位连接与插件问题。
 
 ## 官方插件一览
 
-共 **16** 个官方插件（当前版本）：
+共 **16** 个官方插件（当前版本；其中 4 个默认内置，不可卸载、支持在线升级）：
 
 | 插件 | 插件 ID | 版本 | 分类 | 说明 |
 | :--- | :--- | :---: | :---: | :--- |
@@ -111,38 +112,59 @@
 
 ### 下载
 
-- 官网直链（推荐）：[502Soon-1.2.2-win-net48.zip](https://soonpysii.com/downloads/502Soon-1.2.2-win-net48.zip)（约 0.65 MB）
-- 最新版固定链接：[502Soon-latest-win-net48.zip](https://soonpysii.com/downloads/502Soon-latest-win-net48.zip)
-- GitHub Release：[v1.2.2](https://github.com/Soonpysii/502soon/releases/tag/v1.2.2)（主程序与 16 个插件 `.spkg` 均已附带）
+- **安装版（推荐）**：[502Soon-Setup-1.3.0.exe](https://soonpysii.com/downloads/502Soon-Setup-1.3.0.exe)（约 1.38 MB，自动创建快捷方式并写入卸载信息，支持覆盖升级并保留配置）
+- **绿色便携版**：[502Soon-1.3.0-win-net48.zip](https://soonpysii.com/downloads/502Soon-1.3.0-win-net48.zip)（约 1.32 MB，解压即用）
+- 最新版固定链接：安装版 [502Soon-Setup-latest.exe](https://soonpysii.com/downloads/502Soon-Setup-latest.exe) ｜ 便携版 [502Soon-latest-win-net48.zip](https://soonpysii.com/downloads/502Soon-latest-win-net48.zip)
+- GitHub Release：[v1.3.0](https://github.com/Soonpysii/502soon/releases/tag/v1.3.0)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-130.txt` 均已附带）
 
 ### 运行要求
 
 - Windows 10 / 11（64 位）
 - .NET Framework 4.8（Windows 10 / 11 系统自带，无需额外安装）
-- 绿色免安装：解压后双击 `502Soon.exe` 即可运行
+- 安装版默认安装到当前用户目录；便携版解压后双击 `502Soon.exe` 即可运行
 
 ### 三步开始调试
 
-1. 下载 `502Soon-1.2.2-win-net48.zip` 并解压到任意目录，双击 `502Soon.exe` 启动。
-2. 左侧导航按「通讯 / 检索 / Modbus / PLC」分组，点击工具行右侧 `+` 打开对应视图；顶部切换分页 / 多窗口模式。
+1. 下载安装版 `502Soon-Setup-1.3.0.exe` 并按向导安装；或下载便携版 `502Soon-1.3.0-win-net48.zip` 解压后直接运行 `502Soon.exe`。
+2. 首次启动即自带 **串口调试、网口调试、隔空快传、网络检索** 4 个内置工具，点击左侧工具行右侧 `+` 打开对应视图；顶部切换分页 / 多窗口模式。
 3. 进入 **设置 → 工具管理**，确认工具源为 `https://soonpysii.com/registry.json` 并点击「同步」，在「在线商店」安装或升级插件；无网环境可下载 `.spkg` 后使用「导入 .spkg」离线安装。
 
-### v1.2.2 更新亮点
+### v1.3.0 更新亮点
 
-- 工具源默认改为官网 `https://soonpysii.com/registry.json`
-- 侧边栏品牌 LOGO 与加号列居中对齐
-- 欢迎页 502SOON 使用主题黄并优化字体渲染
-- 移除外观页字体预览面板
+- 新增 `502Soon-Setup-1.3.0.exe` 安装版：创建快捷方式、注册卸载信息，覆盖升级保留配置
+- 默认自带 **4 个内置工具**：串口调试、网口调试、隔空快传、网络检索
+- 内置工具不可卸载，但可在工具管理 / 在线商店中升级到新版本
+- 隔空快传连接视觉升级：渐变光桥、流动数据脉冲与链路信息胶囊，替代原来的虚线
+- 绿色便携版同步内置 4 个工具；GitHub Release 同时提供安装版与便携版
 
 ## 插件与 ABI
 
 插件以 `.spkg` 包分发，包含 `manifest.json` 与入口程序集，支持在线安装、离线导入、热加载与版本回滚。插件 ABI 保持 **v1.1** 长期兼容；详细契约见 [PLUGIN-ABI-SPEC.md](PLUGIN-ABI-SPEC.md)。
 
-## 技术栈与架构
+## 开源说明与技术栈
 
-- **语言 / UI**：C# · WPF · .NET Framework 4.8
+502速连（502Soon）的宿主程序、核心框架、内置与官方插件、安装器、构建脚本及插件 ABI 规范全部公开在 GitHub 仓库，欢迎查看源码、提交 Issue 与 Pull Request。
+
+**开源范围**
+
+- `src/Host/502Soon/` — WPF 主程序（双模式工作台 / 插件市场 / 设置）
+- `src/Core/502Soon.Harness.Abstractions/` — 插件契约与宿主抽象（ABI v1.1）
+- `src/Core/502Soon.Harness.Core/` — 运行时、插件管理、配置与日志服务
+- `src/Core/502Soon.UI.Kit/` — 主题、控件、图标与动效
+- `src/Core/Sy.Communication/` — 工业通讯基础库
+- `src/BuiltinPlugins/` — 内置插件源码（串口 / 网口）
+- `src/OfficialPlugins/` — 官方插件源码（隔空快传 / 网络检索 / Modbus / EtherNet/IP / PLC 等）
+- `src/Installer/502Soon.Setup/` — 安装器源码（安装 / 覆盖升级 / 卸载）
+- `tests/` — 自动化测试
+- `scripts/` — 主程序、插件包与安装包构建脚本
+- [PLUGIN-ABI-SPEC.md](PLUGIN-ABI-SPEC.md) — 插件 ABI v1.1 开发规范
+
+**技术栈**
+
+- **语言 / UI**：C# · WPF · Windows Forms（安装器）· .NET Framework 4.8
 - **通讯基础库**：Sy.Communication 1.0
 - **插件格式**：`.spkg`（manifest + 程序集），ABI v1.1
+- **分发与发布**：安装版 Setup EXE + 绿色便携版 ZIP + GitHub Releases + 官网直链
 - **官网 / 插件源**：Astro 静态站 + 自建轻量统计，插件源 `registry.json`
 
 ```
@@ -154,15 +176,28 @@ src/
     Sy.Communication/               工业通讯基础库
   Host/
     502Soon/                        WPF 主程序（双模式工作台 / 插件市场 / 设置）
-  BuiltinPlugins/                   内置工具插件（串口 / 网口）
+  BuiltinPlugins/                   内置工具插件（串口 / 网口源码）
   OfficialPlugins/                  官方工具插件（检索 / Modbus / PLC / 隔空快传等）
+  Installer/
+    502Soon.Setup/                  安装 / 卸载 / 覆盖升级安装器
 tests/
   502Soon.Harness.Tests/            自动化测试
 website/                            官方插件源、下载包与图标资源
 docs/screenshots/                   README 截图
-scripts/                            构建与插件打包脚本
+scripts/                            构建、插件打包与安装包构建脚本
 assets/                             品牌与图标资源
 ```
+
+**参与贡献**
+
+1. Fork 本仓库并从 `main` 创建特性分支
+2. 保持插件 ABI v1.1 兼容；新增插件请遵循 [PLUGIN-ABI-SPEC.md](PLUGIN-ABI-SPEC.md)
+3. 提交前运行 `dotnet build 502SoonToolbox.sln -c Release` 与 `dotnet test tests/502Soon.Harness.Tests/502Soon.Harness.Tests.csproj -c Release`
+4. 通过 [GitHub Issues](https://github.com/Soonpysii/502soon/issues) 反馈问题，通过 Pull Request 提交代码或文档改进
+
+**发布与校验**
+
+每个版本在 GitHub Releases 同步提供安装版、便携版、全部官方插件包与 `SHA256SUMS` 校验文件；下载后可使用 `Get-FileHash`（PowerShell）或 `sha256sum`（Linux/macOS）核对。
 
 ## 从源码构建
 
@@ -187,7 +222,7 @@ powershell -ExecutionPolicy Bypass -File scripts/pack-plugin-packages.ps1 -Plugi
 powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration Release -HostVersion 1.3.0
 ```
 
-构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`。
+构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`；安装版输出至 `website/releases/502Soon-Setup-1.3.0.exe`。
 
 ## 官网与反馈
 

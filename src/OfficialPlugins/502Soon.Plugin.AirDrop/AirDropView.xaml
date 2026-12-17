@@ -19,7 +19,7 @@
                 <WrapPanel Grid.Column="0" VerticalAlignment="Center">
                     <TextBlock Text="设备" Style="{DynamicResource Soon502.Style.FieldLabel}" Margin="0,0,6,0" />
                     <TextBox x:Name="TxtDeviceName" Width="156" Margin="0,0,14,0" ToolTip="设备名称"
-                             LostFocus="OnDeviceNameLostFocus" KeyDown="OnDeviceNameKeyDown" />
+                             TextChanged="OnDeviceNameTextChanged" LostFocus="OnDeviceNameLostFocus" KeyDown="OnDeviceNameKeyDown" />
                     <TextBlock Text="网卡" Style="{DynamicResource Soon502.Style.FieldLabel}" Margin="0,0,6,0" />
                     <kit:NicSelectorControl x:Name="NicSelector" Width="270" Margin="0,0,14,0" />
                     <TextBlock Text="通道" Style="{DynamicResource Soon502.Style.FieldLabel}" Margin="0,0,6,0" />
@@ -45,8 +45,12 @@
                     <Ellipse x:Name="OrbitRingInner" Stroke="{DynamicResource Soon502.Brush.Border}" StrokeThickness="1" Opacity="0.45" IsHitTestVisible="False" />
                     <Ellipse x:Name="SelfRipple1" Stroke="{DynamicResource Soon502.Brush.BrandOrangeBorder}" StrokeThickness="1" Opacity="0.3" IsHitTestVisible="False" />
                     <Ellipse x:Name="SelfRipple2" Stroke="{DynamicResource Soon502.Brush.BrandOrangeBorder}" StrokeThickness="1" Opacity="0.16" IsHitTestVisible="False" />
-                    <Line x:Name="LinkLine" Stroke="{DynamicResource Soon502.Brush.BrandOrange}" StrokeThickness="1.4" StrokeDashArray="4 4" Opacity="0.7" Visibility="Collapsed" IsHitTestVisible="False" />
-                    <Line x:Name="DragLine" Stroke="{DynamicResource Soon502.Brush.BrandOrange}" StrokeThickness="2" Visibility="Collapsed" IsHitTestVisible="False" />
+                    <Line x:Name="LinkGlowLine" StrokeThickness="18" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.16" Visibility="Collapsed" IsHitTestVisible="False" />
+                    <Line x:Name="LinkCoreLine" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" IsHitTestVisible="False" />
+                    <Ellipse x:Name="LinkPulse0" Width="7.5" Height="7.5" Fill="White" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
+                    <Ellipse x:Name="LinkPulse1" Width="5.5" Height="5.5" Fill="White" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
+                    <Ellipse x:Name="LinkPulse2" Width="7.5" Height="7.5" Fill="White" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
+                    <Ellipse x:Name="LinkPulse3" Width="5.5" Height="5.5" Fill="White" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
                     <Border x:Name="SelfOrb" Width="112" Height="112" CornerRadius="56" Background="{DynamicResource Soon502.Brush.SurfaceElevated}"
                             BorderBrush="{DynamicResource Soon502.Brush.BrandOrangeBorder}" BorderThickness="2">
                         <Border.Effect>
@@ -57,6 +61,16 @@
                                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="88" MaxHeight="36" TextTrimming="CharacterEllipsis" />
                             <TextBlock x:Name="TxtSelfIp" Text="" FontSize="11.5" Foreground="{DynamicResource Soon502.Brush.TextSecondary}"
                                        HorizontalAlignment="Center" TextAlignment="Center" Margin="0,4,0,0" MaxWidth="88" />
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="LinkBadge" Visibility="Collapsed" Panel.ZIndex="2" CornerRadius="11" Padding="9,4"
+                            Background="{DynamicResource Soon502.Brush.SurfaceElevated}" BorderThickness="1" IsHitTestVisible="False">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="12" ShadowDepth="1" Direction="270" Opacity="0.18" Color="#000000" />
+                        </Border.Effect>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtLinkGlyph" Text="⇄" FontSize="12" FontWeight="SemiBold" Margin="0,0,5,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="TxtLinkBadge" Text="" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Border>
                 </Canvas>

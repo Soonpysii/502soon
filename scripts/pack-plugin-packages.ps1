@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Configuration = "Release",
     [string]$Plugin = "",
     [string]$HostVersion = "1.1.0",
@@ -49,6 +49,9 @@ $hostSha = ""
 $hostSize = 0
 $hostNotes = ""
 $hostAbi = $ContractApiVersion
+$hostInstallerUrl = ""
+$hostInstallerSha256 = ""
+$hostInstallerSizeBytes = 0
 
 if (Test-Path $registryPath) {
     try {
@@ -59,6 +62,9 @@ if (Test-Path $registryPath) {
         if ($oldReg.hostSha256) { $hostSha = $oldReg.hostSha256 }
         if ($oldReg.hostSizeBytes) { $hostSize = $oldReg.hostSizeBytes }
         if ($oldReg.hostReleaseNotes) { $hostNotes = $oldReg.hostReleaseNotes }
+        if ($oldReg.PSObject.Properties.Name -contains 'hostInstallerUrl') { $hostInstallerUrl = [string]$oldReg.hostInstallerUrl }
+        if ($oldReg.PSObject.Properties.Name -contains 'hostInstallerSha256') { $hostInstallerSha256 = [string]$oldReg.hostInstallerSha256 }
+        if ($oldReg.PSObject.Properties.Name -contains 'hostInstallerSizeBytes') { $hostInstallerSizeBytes = [int64]$oldReg.hostInstallerSizeBytes }
         if ($oldReg.plugins) {
             foreach ($p in $oldReg.plugins) { $existingMap[$p.id] = $p }
         }
@@ -158,6 +164,11 @@ $registry = [ordered]@{
     hostSizeBytes          = $hostSize
     hostReleaseNotes       = $hostNotes
     plugins                = $sortedPlugins
+}
+if (-not [string]::IsNullOrWhiteSpace($hostInstallerUrl)) {
+    $registry['hostInstallerUrl'] = $hostInstallerUrl
+    $registry['hostInstallerSha256'] = $hostInstallerSha256
+    $registry['hostInstallerSizeBytes'] = $hostInstallerSizeBytes
 }
 
 $registry | ConvertTo-Json -Depth 6 | Set-Content -Path $registryPath -Encoding UTF8
