@@ -1,6 +1,6 @@
 ﻿param(
     [string]$Configuration = "Release",
-    [string]$HostVersion = "1.3.1",
+    [string]$HostVersion = "1.3.2",
     [string]$ContractApiVersion = "1.1",
     [string]$ReleaseNotes = "新增安装版；软件默认自带串口调试、网口调试、隔空快传、网络检索 4 个内置工具，不可卸载但支持在线升级"
 )

@@ -19,7 +19,7 @@ namespace Soon502.Harness.Core.Packaging
 {
     public sealed class PluginStoreConfig
     {
-        public const string DefaultPlaceholderUrl = "https://soonpysii.com/registry.json";
+        public const string DefaultPlaceholderUrl = "https://502soon.com/registry.json";
         public string RegistryUrl { get; set; } = string.Empty;
         public Dictionary<string, bool> EnabledStates { get; set; } = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> ActiveVersions { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

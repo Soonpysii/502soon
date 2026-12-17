@@ -438,8 +438,15 @@
                             <Grid Margin="20,15">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <TextBlock x:Name="TxtAboutWebsiteK" Grid.Column="0" Text="官方网站" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="1" Text="https://soonpysii.com/" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="1" Text="https://502soon.com/" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <Button Grid.Column="2" Content="打开" Height="30" MinWidth="62" Padding="14,0" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenWebsiteClick" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <Grid Margin="20,15">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TxtAboutRegistryK" Grid.Column="0" Text="插件源" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="https://502soon.com/registry.json" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <Button Grid.Column="2" Content="打开" Height="30" MinWidth="62" Padding="14,0" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenRegistryClick" />
                             </Grid>
                             <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
                             <Grid Margin="20,15">
@@ -447,6 +454,12 @@
                                 <TextBlock x:Name="TxtAboutGithubK" Grid.Column="0" Text="GitHub 仓库" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="1" Text="https://github.com/Soonpysii/502soon" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <Button Grid.Column="2" Content="打开" Height="30" MinWidth="62" Padding="14,0" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenGithubClick" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <Grid Margin="20,15">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TxtAboutAuthorK" Grid.Column="0" Text="作者" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="SoonpySii" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                             </Grid>
                         </StackPanel>
                     </Border>

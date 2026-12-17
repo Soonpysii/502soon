@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://soonpysii.com/"><img src="https://img.shields.io/badge/Website-soonpysii.com-F5B400?style=flat-square" alt="Website" /></a>
-  <a href="https://github.com/Soonpysii/502soon/releases/tag/v1.3.1"><img src="https://img.shields.io/badge/Version-v1.3.1-38B275?style=flat-square" alt="Version" /></a>
+  <a href="https://502soon.com/"><img src="https://img.shields.io/badge/Website-502soon.com-F5B400?style=flat-square" alt="Website" /></a>
+  <a href="https://github.com/Soonpysii/502soon/releases/tag/v1.3.2"><img src="https://img.shields.io/badge/Version-v1.3.2-38B275?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D6?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?style=flat-square" alt=".NET Framework 4.8" />
   <img src="https://img.shields.io/badge/Plugin%20ABI-v1.1-38BDF8?style=flat-square" alt="ABI v1.1" />
@@ -19,10 +19,10 @@
 
 **502速连（502Soon）** 是一款面向工业自动化与电气现场调试的轻量级 Windows 工具箱，基于 **.NET Framework 4.8 WPF** 构建，提供 **安装版** 与 **绿色便携版** 两种分发方式，免安装运行库、插件化热加载。安装版约 **1.38 MB**、便携版约 **1.32 MB**，默认自带串口调试、网口调试、隔空快传、网络检索 **4 个内置工具**，将设备检索、Modbus、EtherNet/IP 与六大 PLC 品牌上位机整合进同一个工作台 —— 现场电脑安装或解压即用，内网离线也能用。
 
-- 官网：<https://soonpysii.com/> ｜ English：<https://soonpysii.com/en/>
-- 使用文档：<https://soonpysii.com/docs/> ｜ English：<https://soonpysii.com/en/docs/>
-- 更新日志：<https://soonpysii.com/changelog/>
-- 官方插件源：<https://soonpysii.com/registry.json>
+- 官网：<https://502soon.com/> ｜ English：<https://502soon.com/en/>
+- 使用文档：<https://502soon.com/docs/> ｜ English：<https://502soon.com/en/docs/>
+- 更新日志：<https://502soon.com/changelog/>
+- 官方插件源：<https://502soon.com/registry.json>
 - GitHub Releases：<https://github.com/Soonpysii/502soon/releases/latest>
 
 ## 为什么选择 502速连
@@ -112,10 +112,10 @@
 
 ### 下载
 
-- **安装版（推荐）**：[502Soon-Setup-1.3.1.exe](https://soonpysii.com/downloads/502Soon-Setup-1.3.1.exe)（约 1.38 MB，自动创建快捷方式并写入卸载信息，支持覆盖升级并保留配置）
-- **绿色便携版**：[502Soon-1.3.1-win-net48.zip](https://soonpysii.com/downloads/502Soon-1.3.1-win-net48.zip)（约 1.32 MB，解压即用）
-- 最新版固定链接：安装版 [502Soon-Setup-latest.exe](https://soonpysii.com/downloads/502Soon-Setup-latest.exe) ｜ 便携版 [502Soon-latest-win-net48.zip](https://soonpysii.com/downloads/502Soon-latest-win-net48.zip)
-- GitHub Release：[v1.3.1](https://github.com/Soonpysii/502soon/releases/tag/v1.3.1)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-131.txt` 均已附带）
+- **安装版（推荐）**：[502Soon-Setup-1.3.2.exe](https://502soon.com/downloads/502Soon-Setup-1.3.2.exe)（约 1.38 MB，自动创建快捷方式并写入卸载信息，支持覆盖升级并保留配置）
+- **绿色便携版**：[502Soon-1.3.2-win-net48.zip](https://502soon.com/downloads/502Soon-1.3.2-win-net48.zip)（约 1.32 MB，解压即用）
+- 最新版固定链接：安装版 [502Soon-Setup-latest.exe](https://502soon.com/downloads/502Soon-Setup-latest.exe) ｜ 便携版 [502Soon-latest-win-net48.zip](https://502soon.com/downloads/502Soon-latest-win-net48.zip)
+- GitHub Release：[v1.3.2](https://github.com/Soonpysii/502soon/releases/tag/v1.3.2)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-131.txt` 均已附带）
 
 ### 运行要求
 
@@ -125,11 +125,11 @@
 
 ### 三步开始调试
 
-1. 下载安装版 `502Soon-Setup-1.3.1.exe` 并按向导安装；或下载便携版 `502Soon-1.3.1-win-net48.zip` 解压后直接运行 `502Soon.exe`。
+1. 下载安装版 `502Soon-Setup-1.3.2.exe` 并按向导安装；或下载便携版 `502Soon-1.3.2-win-net48.zip` 解压后直接运行 `502Soon.exe`。
 2. 首次启动即自带 **串口调试、网口调试、隔空快传、网络检索** 4 个内置工具，点击左侧工具行右侧 `+` 打开对应视图；顶部切换分页 / 多窗口模式。
-3. 进入 **设置 → 工具管理**，确认工具源为 `https://soonpysii.com/registry.json` 并点击「同步」，在「在线商店」安装或升级插件；无网环境可下载 `.spkg` 后使用「导入 .spkg」离线安装。
+3. 进入 **设置 → 工具管理**，确认工具源为 `https://502soon.com/registry.json` 并点击「同步」，在「在线商店」安装或升级插件；无网环境可下载 `.spkg` 后使用「导入 .spkg」离线安装。
 
-### v1.3.1 更新亮点
+### v1.3.2 更新亮点
 
 - 隔空快传连接由虚线升级为渐变光桥：双向流动数据脉冲、柔光晕与链路信息胶囊
 - 链路信息胶囊显示 Wi-Fi / 有线、速率、传输速度与进度；拖拽悬停提示「松开发送」
@@ -219,19 +219,19 @@ dotnet test tests/502Soon.Harness.Tests/502Soon.Harness.Tests.csproj -c Release
 powershell -ExecutionPolicy Bypass -File scripts/pack-plugin-packages.ps1 -Plugin AirDrop
 
 # 构建主程序 + 便携版 + 安装版，并更新 website/releases、registry.json
-powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration Release -HostVersion 1.3.1
+powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration Release -HostVersion 1.3.2
 ```
 
-构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`；安装版输出至 `website/releases/502Soon-Setup-1.3.1.exe`。
+构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`；安装版输出至 `website/releases/502Soon-Setup-1.3.2.exe`。
 
 ## 官网与反馈
 
-- 官网：<https://soonpysii.com/> ｜ English：<https://soonpysii.com/en/>
-- 使用文档：<https://soonpysii.com/docs/> ｜ 更新日志：<https://soonpysii.com/changelog/>
+- 官网：<https://502soon.com/> ｜ English：<https://502soon.com/en/>
+- 使用文档：<https://502soon.com/docs/> ｜ 更新日志：<https://502soon.com/changelog/>
 - 问题反馈：[GitHub Issues](https://github.com/Soonpysii/502soon/issues) ｜ 邮箱：Soonpysii@gmail.com
 
 ## English
 
 **502Soon** is a lightweight modular Windows toolbox for industrial communications and electrical commissioning — serial / Ethernet debugging, network and EtherNet/IP discovery, Modbus master / slave, EtherNet/IP I/O debugging, six PLC vendor drivers and AirDrop LAN transfer. Portable, plugin-based (ABI v1.1) and ready for offline intranets.
 
-- Website: <https://soonpysii.com/en/> · Docs: <https://soonpysii.com/en/docs/> · Changelog: <https://soonpysii.com/en/changelog/> · Plugin registry: <https://soonpysii.com/registry.json>
+- Website: <https://502soon.com/en/> · Docs: <https://502soon.com/en/docs/> · Changelog: <https://502soon.com/en/changelog/> · Plugin registry: <https://502soon.com/registry.json>

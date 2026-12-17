@@ -233,7 +233,9 @@ namespace Soon502.Host.Views
                 BtnCheckAppUpdate.Content = en ? $"Update v{_availableHostUpdate.LatestVersion}" : $"更新至 v{_availableHostUpdate.LatestVersion}";
             }
             TxtAboutWebsiteK.Text = en ? "Website" : "官方网站";
+            TxtAboutRegistryK.Text = en ? "Plugin Registry" : "插件源";
             TxtAboutGithubK.Text = en ? "GitHub" : "GitHub 仓库";
+            TxtAboutAuthorK.Text = en ? "Author" : "作者";
 
             TxtHelpTitle.Text = en ? "Help & Support" : "帮助与支持";
             TxtHelpGroup1.Text = en ? "Guide" : "使用说明";
@@ -313,12 +315,17 @@ namespace Soon502.Host.Views
 
         private void OnOpenWebsiteClick(object sender, RoutedEventArgs e)
         {
-            try { Process.Start("https://soonpysii.com/"); } catch { }
+            try { Process.Start("https://502soon.com/"); } catch { }
         }
 
         private void OnOpenGithubClick(object sender, RoutedEventArgs e)
         {
             try { Process.Start("https://github.com/Soonpysii/502soon"); } catch { }
+        }
+
+        private void OnOpenRegistryClick(object sender, RoutedEventArgs e)
+        {
+            try { Process.Start("https://502soon.com/registry.json"); } catch { }
         }
 
         private async void OnCheckAppUpdateClick(object sender, RoutedEventArgs e)
