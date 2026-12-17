@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 using Soon502.Harness.Abstractions;
+using Soon502.Harness.Core.Packaging;
 
 namespace Soon502.Host.Views
 {
@@ -194,7 +195,13 @@ namespace Soon502.Host.Views
             if (!(sender is Button btn) || !(btn.Tag is string id)) return;
             var target = _manager.GetInstalledPlugins().FirstOrDefault(p => string.Equals(p.Metadata.Id, id, StringComparison.OrdinalIgnoreCase));
             if (target == null) return;
-            _manager.SetPluginEnabled(id, !target.IsEnabled);
+            if (PluginManagerService.IsCoreDefaultTool(id) || target.IsBuiltin)
+            {
+                MessageBox.Show("该工具为默认自带工具，不可停用或卸载，可在在线商店中升级到新版本。", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            try { _manager.SetPluginEnabled(id, !target.IsEnabled); }
+            catch (Exception ex) { MessageBox.Show(ex.Message, "提示", MessageBoxButton.OK, MessageBoxImage.Information); }
             RefreshInstalledGrid();
         }
 
@@ -203,9 +210,9 @@ namespace Soon502.Host.Views
             if (!(sender is Button btn) || !(btn.Tag is string id)) return;
             var target = _manager.GetInstalledPlugins().FirstOrDefault(p => string.Equals(p.Metadata.Id, id, StringComparison.OrdinalIgnoreCase));
             if (target == null) return;
-            if (target.IsBuiltin)
+            if (PluginManagerService.IsCoreDefaultTool(id) || target.IsBuiltin)
             {
-                MessageBox.Show("核心默认内置插件不支持卸载，可在需要时点击「启/停」切换状态。", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("该工具为默认自带工具，不可卸载，可在在线商店中升级到新版本。", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 

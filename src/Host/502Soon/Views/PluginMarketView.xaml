@@ -127,10 +127,28 @@
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Content="启/停" Tag="{Binding Metadata.Id}" Margin="0,0,6,0" Padding="10,3"
-                                                Style="{DynamicResource Soon502.Style.Button.Secondary}" Click="OnToggleInstalledClick" />
-                                        <Button Content="卸载" Tag="{Binding Metadata.Id}" Padding="10,3"
-                                                Style="{DynamicResource Soon502.Style.Button.Danger}" Click="OnUninstallInstalledClick" />
+                                        <Button Content="启/停" Tag="{Binding Metadata.Id}" Margin="0,0,6,0" Padding="10,3" Click="OnToggleInstalledClick">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{DynamicResource Soon502.Style.Button.Secondary}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsBuiltin}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                        <Button Content="卸载" Tag="{Binding Metadata.Id}" Padding="10,3" Click="OnUninstallInstalledClick">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{DynamicResource Soon502.Style.Button.Danger}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsBuiltin}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>

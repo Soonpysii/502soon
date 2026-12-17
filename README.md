@@ -183,8 +183,8 @@ dotnet test tests/502Soon.Harness.Tests/502Soon.Harness.Tests.csproj -c Release
 # 打包单个插件
 powershell -ExecutionPolicy Bypass -File scripts/pack-plugin-packages.ps1 -Plugin AirDrop
 
-# 打包主程序并更新 website/releases 与 website/registry.json
-powershell -ExecutionPolicy Bypass -File scripts/build-host.ps1 -Configuration Release -HostVersion 1.2.2
+# 构建主程序 + 便携版 + 安装版，并更新 website/releases、registry.json
+powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration Release -HostVersion 1.3.0
 ```
 
 构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`。

@@ -59,8 +59,11 @@ New-Item -ItemType Directory -Path (Join-Path $targetStageDir "plugins") -Force 
 New-Item -ItemType Directory -Path (Join-Path $targetStageDir "config") -Force | Out-Null
 
 $hostBin = Join-Path $root "src\Host\502Soon\bin\$Configuration\net48"
-$legacyHostBuiltin = Join-Path $hostBin "builtin-plugins"
-if (Test-Path $legacyHostBuiltin) { Remove-Item $legacyHostBuiltin -Recurse -Force }
+foreach ($hostArtifactDir in @("builtin-plugins", "plugins")) {
+    $p = Join-Path $hostBin $hostArtifactDir
+    if (Test-Path $p) { Remove-Item $p -Recurse -Force }
+}
+New-Item -ItemType Directory -Path (Join-Path $hostBin "builtin-plugins") -Force | Out-Null
 
 Get-ChildItem -Path $hostBin | Where-Object {
     $_.Extension -notin @(".pdb", ".xml") -and $_.Name -notin @("builtin-plugins", "plugins", "config")
@@ -72,7 +75,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $packagesDir = Join-Path $websiteDir "packages"
 $defaultPreinstalled = @(
     @{ Id = "502soon.plugin.serial";  Filter = "Serial" },
-    @{ Id = "502soon.plugin.network"; Filter = "Network" }
+    @{ Id = "502soon.plugin.network"; Filter = "Network" },
+    @{ Id = "502soon.plugin.airdrop"; Filter = "AirDrop" },
+    @{ Id = "502soon.plugin.ip-scanner"; Filter = "IpScanner" }
 )
 foreach ($seed in $defaultPreinstalled) {
     $spkg = Get-ChildItem -Path $packagesDir -Filter "$($seed.Id)-*.spkg" -ErrorAction SilentlyContinue |
@@ -89,7 +94,7 @@ foreach ($seed in $defaultPreinstalled) {
         [System.IO.Compression.ZipFile]::ExtractToDirectory($spkg.FullName, $tmpExtract)
         $m = Get-Content (Join-Path $tmpExtract "manifest.json") -Raw -Encoding UTF8 | ConvertFrom-Json
         foreach ($targetRoot in @($targetStageDir, $hostBin)) {
-            $pluginDest = Join-Path $targetRoot "plugins\$($m.id)\$($m.version)"
+            $pluginDest = Join-Path $targetRoot "builtin-plugins\$($m.id)"
             if (Test-Path $pluginDest) { Remove-Item $pluginDest -Recurse -Force }
             New-Item -ItemType Directory -Path $pluginDest -Force | Out-Null
             Copy-Item (Join-Path $tmpExtract "*") $pluginDest -Recurse -Force

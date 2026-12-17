@@ -16,3 +16,6 @@ dist/
 *.tmp
 *.bak
 *.bak-*
+
+# Installer build payload (embedded copy of dist/)
+src/Installer/502Soon.Setup/payload.zip

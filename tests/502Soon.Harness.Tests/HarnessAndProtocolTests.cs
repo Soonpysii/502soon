@@ -563,7 +563,7 @@ namespace Soon502.Harness.Tests
 
                     var upgraded = await pm1.InstallFromPackageFileAsync(netSpkg);
                     Assert.Equal(expectedVer, upgraded?.Metadata?.Version);
-                    Assert.False(upgraded.IsBuiltin);
+                    Assert.True(upgraded.IsBuiltin);
                 }
 
                 using (var rt2 = new HarnessRuntime(new Version(1, 1, 6), new Version(1, 1)))
@@ -580,13 +580,23 @@ namespace Soon502.Harness.Tests
                     var afterRestart = rt2.GetPluginInfo("502soon.plugin.network");
                     Assert.NotNull(afterRestart);
                     Assert.Equal(expectedVer, afterRestart.Metadata.Version);
-                    Assert.False(afterRestart.IsBuiltin);
+                    Assert.True(afterRestart.IsBuiltin);
                 }
             }
             finally
             {
                 try { Directory.Delete(sandbox, true); } catch { }
             }
+        }
+
+        [Fact]
+        public void PluginManager_CoreDefaultTools_IncludeFourProtectedDefaults()
+        {
+            Assert.True(PluginManagerService.IsCoreDefaultTool("502soon.plugin.serial"));
+            Assert.True(PluginManagerService.IsCoreDefaultTool("502soon.plugin.network"));
+            Assert.True(PluginManagerService.IsCoreDefaultTool("502soon.plugin.airdrop"));
+            Assert.True(PluginManagerService.IsCoreDefaultTool("502soon.plugin.ip-scanner"));
+            Assert.False(PluginManagerService.IsCoreDefaultTool("502soon.plugin.modbus-client"));
         }
 
         [Theory]

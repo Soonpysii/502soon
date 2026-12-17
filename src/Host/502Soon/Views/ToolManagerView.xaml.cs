@@ -167,6 +167,8 @@ namespace Soon502.Host.Views
         {
             if (string.Equals(pluginId, "502soon.plugin.serial", StringComparison.OrdinalIgnoreCase)) return 0;
             if (string.Equals(pluginId, "502soon.plugin.network", StringComparison.OrdinalIgnoreCase)) return 1;
+            if (string.Equals(pluginId, "502soon.plugin.airdrop", StringComparison.OrdinalIgnoreCase)) return 2;
+            if (string.Equals(pluginId, "502soon.plugin.ip-scanner", StringComparison.OrdinalIgnoreCase)) return 3;
             return 10;
         }
 

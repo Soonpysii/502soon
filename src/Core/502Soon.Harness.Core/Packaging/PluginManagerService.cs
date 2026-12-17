@@ -61,7 +61,9 @@ namespace Soon502.Harness.Core.Packaging
         private static readonly HashSet<string> CoreDefaultToolIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "502soon.plugin.serial",
-            "502soon.plugin.network"
+            "502soon.plugin.network",
+            "502soon.plugin.airdrop",
+            "502soon.plugin.ip-scanner"
         };
 
         private static readonly HashSet<string> HiddenRuntimeDependencyIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -344,6 +346,7 @@ namespace Soon502.Harness.Core.Packaging
             if (manifest == null || string.IsNullOrWhiteSpace(manifest.Id))
                 return null;
 
+            bool effectiveBuiltin = isBuiltin || IsCoreDefaultTool(manifest.Id);
             var meta = new PluginMetadata
             {
                 Id = manifest.Id,
@@ -355,7 +358,7 @@ namespace Soon502.Harness.Core.Packaging
                 Author = manifest.Author ?? "502Soon",
                 Description = manifest.Description ?? string.Empty,
                 IconGlyph = manifest.IconGlyph ?? "PUZZLE",
-                IsBuiltin = isBuiltin
+                IsBuiltin = effectiveBuiltin
             };
 
             if (!_runtime.IsCompatible(meta.ContractApiVersion, meta.MinHostVersion, out var reason))
@@ -397,7 +400,7 @@ namespace Soon502.Harness.Core.Packaging
                 var pluginInstance = (IHarnessPlugin)Activator.CreateInstance(entryType);
                 if (pluginInstance.Metadata != null)
                 {
-                    pluginInstance.Metadata.IsBuiltin = isBuiltin;
+                    pluginInstance.Metadata.IsBuiltin = effectiveBuiltin;
                     pluginInstance.Metadata.Version = meta.Version;
                     pluginInstance.Metadata.ContractApiVersion = meta.ContractApiVersion;
                     pluginInstance.Metadata.MinHostVersion = meta.MinHostVersion;
