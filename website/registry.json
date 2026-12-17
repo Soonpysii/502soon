@@ -1,16 +1,13 @@
 ﻿{
     "schemaVersion":  1,
     "contractApiVersion":  "1.1",
-    "updatedAt":  "2026-12-17 22:45:18",
-    "hostLatestVersion":  "1.3.0",
+    "updatedAt":  "2026-12-17 22:47:29",
+    "hostLatestVersion":  "1.3.1",
     "hostContractApiVersion":  "1.1",
-    "hostDownloadUrl":  "releases/502Soon-1.3.0-win-net48.zip",
-    "hostSha256":  "11604ef3d3b1a5ba6523e54198ddd9f5cc10a04c14abc0dd8c5842cb0156346a",
-    "hostSizeBytes":  1379687,
-    "hostReleaseNotes":  "新增安装版；默认自带串口调试、网口调试、隔空快传、网络检索 4 个内置工具（不可卸载，支持在线升级）；隔空快传连接升级为渐变光桥、流动数据脉冲与链路信息胶囊",
-    "hostInstallerUrl":  "releases/502Soon-Setup-1.3.0.exe",
-    "hostInstallerSha256":  "f9d7c69f14221a21c8c9427b37bdd69c0ee532af0dc089d9c4975af38bf740d2",
-    "hostInstallerSizeBytes":  1448448,
+    "hostDownloadUrl":  "releases/502Soon-1.3.1-win-net48.zip",
+    "hostSha256":  "f5262fb474086e6fc075129c68f5931ac759032761653e84ccffa6e04d4346e0",
+    "hostSizeBytes":  1379877,
+    "hostReleaseNotes":  "隔空快传连接升级为渐变光桥 + 流动数据脉冲 + 链路信息胶囊，修复同机重复显示本机回环；新增安装版，默认自带串口调试 / 网口调试 / 隔空快传 / 网络检索 4 个内置工具（不可卸载，支持在线升级）",
     "plugins":  [
                     {
                         "id":  "502soon.plugin.airdrop",
@@ -26,8 +23,8 @@
 
                                          ],
                         "downloadUrl":  "packages/502soon.plugin.airdrop-1.0.1.spkg",
-                        "sha256":  "23bc7fdf21dc300d1fa5911a52e35652b49c7017f068e2b53b996d13f61e0bed",
-                        "sizeBytes":  74229
+                        "sha256":  "2fb5d26c8b97185f8f43e33673c4f7a9d601d2b5a79a5524325c8e27f124fd83",
+                        "sizeBytes":  74425
                     },
                     {
                         "id":  "502soon.plugin.eip-io",
