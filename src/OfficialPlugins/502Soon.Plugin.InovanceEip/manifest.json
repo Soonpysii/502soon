@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.inovance-eip",
+  "name": "汇川 EIP 标签",
+  "version": "1.0.0",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "IN",
+  "description": "基于汇川官方 EIP 标签通信库 V2.0.2.9，支持多网卡绑定、Class 3 标签读写、数组/结构体对齐与多标签批量监控",
+  "entryAssembly": "502Soon.Plugin.InovanceEip.dll",
+  "entryType": "Soon502.Plugin.InovanceEip.InovanceEipPlugin",
+  "dependencies": []
+}

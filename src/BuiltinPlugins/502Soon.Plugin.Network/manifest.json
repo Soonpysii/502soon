@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.network",
+  "name": "网口调试",
+  "version": "1.0.3",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "comm",
+  "author": "502Soon",
+  "iconGlyph": "ethernet-port",
+  "description": "TCP Server/Client 与 UDP 调试助手，支持指定本机网卡绑定、多客户端管理、Keep-Alive 抗断网自愈及串口透传",
+  "entryAssembly": "502Soon.Plugin.Network.dll",
+  "entryType": "Soon502.Plugin.Network.NetworkPlugin",
+  "dependencies": []
+}

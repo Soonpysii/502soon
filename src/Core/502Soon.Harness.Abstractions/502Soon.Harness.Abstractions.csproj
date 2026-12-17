@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>502Soon.Harness.Abstractions</AssemblyName>
+    <RootNamespace>Soon502.Harness.Abstractions</RootNamespace>
+    <!-- ABI Freeze Policy: Lock AssemblyVersion to 1.0.0.0 across all 1.x host releases -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0-abi1</InformationalVersion>
+  </PropertyGroup>
+  <!-- Intentionally ZERO third-party NuGet dependencies to guarantee permanent ABI stability -->
+</Project>

@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.plc.inovance",
+  "name": "汇川",
+  "version": "1.0.0",
+  "contractApiVersion": "1.0",
+  "minHostVersion": "1.0.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "IN",
+  "description": "汇川 AM / H3U / H5U / Easy 系列上位机通讯插件",
+  "entryAssembly": "502Soon.Plugin.Plc.Inovance.dll",
+  "entryType": "Soon502.Plugin.Plc.Inovance.InovancePlcPlugin",
+  "dependencies": ["502soon.plugin.plc-core"]
+}

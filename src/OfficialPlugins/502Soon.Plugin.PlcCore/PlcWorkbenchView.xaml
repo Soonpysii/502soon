@@ -1,0 +1,201 @@
+<UserControl x:Class="Soon502.Plugin.PlcCore.PlcWorkbenchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Soon502.UI.Kit;assembly=502Soon.UI.Kit"
+             xmlns:kit="clr-namespace:Soon502.UI.Kit.Controls;assembly=502Soon.UI.Kit"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="156" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{DynamicResource Soon502.Style.ToolbarCard}" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtBrandHeader" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Soon502.Brush.TextPrimary}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                        <TextBlock Text="型号" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <ComboBox x:Name="CmbModel" Width="170" Margin="0,0,10,0" />
+
+                        <TextBlock Text="IP" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <TextBox x:Name="TxtIp" Width="122" Text="127.0.0.1" Margin="0,0,10,0" TextChanged="OnIpTextChanged" />
+                        <TextBlock Text="端口" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <TextBox x:Name="TxtPort" Width="62" Margin="0,0,10,0" />
+
+                        <StackPanel x:Name="PanelRackSlot" Orientation="Horizontal" Margin="0,0,10,0">
+                            <TextBlock Text="Rack" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                            <TextBox x:Name="TxtRack" Width="40" Text="0" Margin="0,0,6,0" />
+                            <TextBlock Text="Slot" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                            <TextBox x:Name="TxtSlot" Width="40" Text="0" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="PanelStation" Orientation="Horizontal" Margin="0,0,10,0">
+                            <TextBlock Text="站号" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                            <TextBox x:Name="TxtStation" Width="44" Text="1" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="PanelExtra" Orientation="Horizontal" Margin="0,0,10,0">
+                            <TextBlock x:Name="LblExtra" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                            <TextBox x:Name="TxtExtra" Width="88" />
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <ui:LiveStatusPill x:Name="ConnStatusPill" Status="Idle" Text="未连接" Margin="0,0,8,0" />
+                        <Button x:Name="BtnConnect" Content="连接" MinWidth="78"
+                                Style="{DynamicResource Soon502.Style.Button.Primary}" Click="OnConnectClick" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="出口网卡" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <kit:NicSelectorControl x:Name="NicSelector" Width="230" Margin="0,0,12,0" />
+                        <TextBlock x:Name="TxtAddressHints" FontSize="11.5" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource Soon502.Brush.TextMuted}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <StackPanel x:Name="PanelSavedProfiles" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,6,0">
+                            <TextBlock Text="常用配置" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                            <ComboBox x:Name="CmbSavedProfiles" Width="156" DisplayMemberPath="ProfileName"
+                                      ToolTip="选择已保存的常用设备连接参数"
+                                      SelectionChanged="OnSavedProfileSelected" />
+                        </StackPanel>
+                        <Button Content="保存配置" Style="{DynamicResource Soon502.Style.Button.Secondary}" Margin="0,0,6,0"
+                                ToolTip="将当前连接参数保存为常用配置" Click="OnSaveProfileClick" />
+                        <Button x:Name="BtnExportDll" Content="导出 DLL" Style="{DynamicResource Soon502.Style.Button.Secondary}"
+                                ToolTip="将当前连接参数与监控表点位编译为独立 .NET 集成 DLL（含 XML 智能提示与示例）" Click="OnExportDllClick" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{DynamicResource Soon502.Style.ToolbarCard}" Padding="12,8" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="地址" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                    <TextBox x:Name="TxtAddr" Width="148" Margin="0,0,10,0" />
+                    <TextBlock Text="类型" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                    <ComboBox x:Name="CmbType" Width="94" SelectedIndex="1" Margin="0,0,10,0">
+                        <ComboBoxItem Content="Bool" />
+                        <ComboBoxItem Content="Int16" />
+                        <ComboBoxItem Content="UInt16" />
+                        <ComboBoxItem Content="Int32" />
+                        <ComboBoxItem Content="Float" />
+                        <ComboBoxItem Content="Double" />
+                        <ComboBoxItem Content="String" />
+                    </ComboBox>
+                    <Button Content="读取" Style="{DynamicResource Soon502.Style.Button.Primary}" Margin="0,0,14,0" Click="OnReadClick" />
+                    <TextBlock Text="写入值" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                    <TextBox x:Name="TxtVal" Width="128" Text="1" Margin="0,0,8,0" />
+                    <Button Content="写入" Style="{DynamicResource Soon502.Style.Button.Secondary}" Click="OnWriteClick" />
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="加入监控" Style="{DynamicResource Soon502.Style.Button.Secondary}"
+                        ToolTip="将当前地址与数据类型添加到下方批量监控表" Click="OnAddWatchClick" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,0,0,8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="周期 (ms)" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                    <TextBox x:Name="TxtPollMs" Width="60" Text="500" Margin="0,0,10,0" />
+                    <CheckBox x:Name="ChkPoll" Content="连续轮询" VerticalAlignment="Center" Margin="0,0,10,0"
+                              Checked="OnPollChanged" Unchecked="OnPollChanged" />
+                    <Button Content="删除选中" Style="{DynamicResource Soon502.Style.Button.Compact}"
+                            ToolTip="从监控表中删除当前选中变量" Click="OnRemoveWatchClick" />
+                </StackPanel>
+                <TextBlock Text="变量监控" Style="{DynamicResource Soon502.Style.SectionTitle}" Margin="0" VerticalAlignment="Center" />
+            </DockPanel>
+
+            <Border Grid.Row="1" Style="{DynamicResource Soon502.Style.DataSurface}">
+                <DataGrid x:Name="WatchGrid" BorderThickness="0" AutoGenerateColumns="False" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="点位名称" Binding="{Binding Name}" Width="125" />
+                        <DataGridTextColumn Header="地址 / 标签" Binding="{Binding Address}" Width="160">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.TextSecondary}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="类型" Binding="{Binding DataType}" Width="84">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.TextMuted}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="实时值" Binding="{Binding Value}" Width="155" IsReadOnly="True">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="Foreground" Value="{Binding ValueBrush}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="耗时" Binding="{Binding Elapsed}" Width="78" IsReadOnly="True">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.TextMuted}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTemplateColumn Header="状态" Width="*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            Background="{Binding StatusBg}" BorderBrush="{Binding StatusBorder}" BorderThickness="1">
+                                        <TextBlock Text="{Binding Status}" FontSize="11.5" FontWeight="Medium"
+                                                   Foreground="{Binding StatusFg}" TextTrimming="CharacterEllipsis" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <kit:PacketConsoleControl x:Name="Console" Grid.Row="3" />
+    </Grid>
+</UserControl>

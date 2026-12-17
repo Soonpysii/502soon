@@ -1,4 +1,4 @@
-# Soonpy 插件 ABI v1.0 永久兼容与独立开发规范
+# 502Soon 插件 ABI v1.0 永久兼容与独立开发规范
 
 > **核心承诺**：所有工具（包括通讯协议、共享函数库、本地触摸屏 HMI、历史数据采集、自动化脚本等）均可**完全脱离宿主仓库独立开发、独立打包 `.spkg`、独立升级版本**。未来宿主框架升级至 `v2.0` / `v3.0` 后，已发布的历史 `.spkg` 插件**无需重新编译适配，直接兼容运行**。
 
@@ -7,13 +7,13 @@
 ## 一、框架永久兼容铁律（ABI v1.0 冻结保证）
 
 1. **双程序集版本冻结**：
-   - `Soonpy.Harness.Abstractions.dll` 与 `Soonpy.UI.Kit.dll` 永久锁定 `AssemblyVersion = 1.0.0.0`（仅递增 `FileVersion`）。
-   - `PluginManagerService.OnAssemblyResolve` 始终将旧插件对 `Soonpy.Harness.Abstractions`、`Soonpy.Harness.Core`、`Soonpy.UI.Kit`、`Newtonsoft.Json` 的引用自动重定向至宿主当前加载实例。
+   - `502Soon.Harness.Abstractions.dll` 与 `502Soon.UI.Kit.dll` 永久锁定 `AssemblyVersion = 1.0.0.0`（仅递增 `FileVersion`）。
+   - `PluginManagerService.OnAssemblyResolve` 始终将插件对 `502Soon.Harness.Abstractions`、`502Soon.Harness.Core`、`502Soon.UI.Kit`、`Newtonsoft.Json` 的引用自动重定向至宿主当前加载实例。
 2. **只增不改（Additive-Only）**：
    - 已冻结的 V1 接口（`IHarnessPlugin`、`IHarnessContext`、`IWorkbenchService`、`IWindowDescriptor`、`IPaneController`、`ITagBusService` 等）永不删除或修改既有方法签名。
    - 宿主未来新增能力一律通过 **新服务键 + `ctx.TryGet<TNewService>(key, out var svc)`** 或 **可选接口（如 `IWindowLifecycleAware`）** 扩展。
 3. **资源键向后兼容**：
-   - `Soonpy.UI.Kit` 暴露的动态画刷与样式键（`Soonpy.Brush.*`、`Soonpy.Style.*`、`Soonpy.Font.*`）永久保留。
+   - `502Soon.UI.Kit` 暴露的动态画刷与样式键（`Soon502.Brush.*`、`Soon502.Style.*`、`Soon502.Font.*`）永久保留。
 4. **私有依赖与两阶段拓扑加载**：
    - 每个 `.spkg` 自带 `deps/*.dll` 私有依赖（如 `Sy.Communication.dll`、OPC UA、图表库、SQLite 等），互不干扰。
    - 宿主启动时先扫描所有插件与 `deps/` 目录注册探测路径，再按 `manifest.json` 中的 `dependencies` **拓扑排序加载**，保证「共享函数库插件」必然先于「消费工具插件」激活。
@@ -93,7 +93,7 @@ workbench.OpenWindow(req);
 
 ## 四、独立构建与发版命令（框架与插件彻底分离）
 
-| 场景 | 命令 | 是否触碰 `Soonpy.Host.exe` |
+| 场景 | 命令 | 是否触碰 `502Soon.Host.exe` |
 |---|---|---|
 | 仅打包/升级**单个工具** | `powershell -ExecutionPolicy Bypass -File scripts\pack-plugin-packages.ps1 -Plugin siemens` | **否（零触碰）** |
 | 仅打包**全部官方工具** | `powershell -ExecutionPolicy Bypass -File scripts\pack-plugin-packages.ps1` | **否（零触碰）** |

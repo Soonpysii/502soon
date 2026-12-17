@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.serial",
+  "name": "串口调试",
+  "version": "1.0.1",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "comm",
+  "author": "502Soon",
+  "iconGlyph": "cable",
+  "description": "RS-232 / RS-485 串口通信调试",
+  "entryAssembly": "502Soon.Plugin.Serial.dll",
+  "entryType": "Soon502.Plugin.Serial.SerialPlugin",
+  "dependencies": []
+}

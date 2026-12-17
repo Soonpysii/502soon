@@ -4,7 +4,8 @@
 
 502速连（502Soon）是一款面向工业自动化现场调试的轻量级 Windows 工具箱，采用 .NET Framework 4.8 WPF 构建，免安装运行库，插件化架构，主程序体积小、启动快，功能按需加载。
 
-官网：<https://soonpysii.com/>
+- 官网：<https://soonpysii.com/>
+- GitHub：<https://github.com/Soonpysii/502soon>
 
 ## 功能
 
@@ -22,16 +23,16 @@
 ```
 src/
   Core/
-    Soonpy.Harness.Abstractions/   插件契约与宿主抽象（ABI v1.1）
-    Soonpy.Harness.Core/           运行时、插件管理、配置与日志服务
-    Soonpy.UI.Kit/                 主题、控件、图标与动效
+    502Soon.Harness.Abstractions/   插件契约与宿主抽象（ABI v1.1）
+    502Soon.Harness.Core/           运行时、插件管理、配置与日志服务
+    502Soon.UI.Kit/                 主题、控件、图标与动效
     Sy.Communication/              工业通讯基础库
   Host/
-    Soonpy.Host/                   WPF 主程序（双模式工作台 / 插件市场 / 设置）
+    502Soon.Host/                   WPF 主程序（双模式工作台 / 插件市场 / 设置）
   BuiltinPlugins/                  内置工具插件（串口 / 网口）
   OfficialPlugins/                 官方工具插件（检索 / Modbus / PLC / 隔空快传等）
 tests/
-  Soonpy.Harness.Tests/            自动化测试
+  502Soon.Harness.Tests/            自动化测试
 website/                           官网静态站点（index.html / packages / releases）
 scripts/                           构建与插件打包脚本
 assets/                            品牌与图标资源
@@ -50,19 +51,19 @@ assets/                            品牌与图标资源
 
 ```powershell
 # 编译全部项目
-dotnet build SoonpyToolbox.sln -c Release
+dotnet build 502SoonToolbox.sln -c Release
 
 # 运行自动化测试
-dotnet test tests/Soonpy.Harness.Tests/Soonpy.Harness.Tests.csproj -c Release
+dotnet test tests/502Soon.Harness.Tests/502Soon.Harness.Tests.csproj -c Release
 
 # 打包单个插件
 powershell -ExecutionPolicy Bypass -File scripts/pack-plugin-packages.ps1 -Plugin AirDrop
 
 # 打包主程序并更新 website/releases 与 website/registry.json
-powershell -ExecutionPolicy Bypass -File scripts/build-host.ps1 -Configuration Release -HostVersion 1.1.12
+powershell -ExecutionPolicy Bypass -File scripts/build-host.ps1 -Configuration Release -HostVersion 1.2.0
 ```
 
-构建产物位于 `dist/SoonpyToolbox/`，主程序入口为 `dist/SoonpyToolbox/Soonpy.Host.exe`。
+构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.Host.exe`。
 
 ## 官网部署
 

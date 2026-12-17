@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.plc.omron",
+  "name": "欧姆龙",
+  "version": "1.0.0",
+  "contractApiVersion": "1.0",
+  "minHostVersion": "1.0.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "OM",
+  "description": "欧姆龙 CJ/CS/CP/NJ/NX 系列 FINS TCP、FINS UDP 与 EtherNet/IP CIP 上位机通讯插件",
+  "entryAssembly": "502Soon.Plugin.Plc.Omron.dll",
+  "entryType": "Soon502.Plugin.Plc.Omron.OmronPlcPlugin",
+  "dependencies": ["502soon.plugin.plc-core"]
+}

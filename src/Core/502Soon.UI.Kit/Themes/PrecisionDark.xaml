@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="Soon502.Color.Canvas">#181918</Color>
+    <Color x:Key="Soon502.Color.Sidebar">#131413</Color>
+    <Color x:Key="Soon502.Color.Chrome">#181918</Color>
+    <Color x:Key="Soon502.Color.Surface">#1F211F</Color>
+    <Color x:Key="Soon502.Color.SurfaceElevated">#282B28</Color>
+    <Color x:Key="Soon502.Color.Input">#242724</Color>
+    <Color x:Key="Soon502.Color.Border">#2A2D2A</Color>
+    <Color x:Key="Soon502.Color.BorderStrong">#363A36</Color>
+
+    <Color x:Key="Soon502.Color.TextPrimary">#EAECE9</Color>
+    <Color x:Key="Soon502.Color.TextSecondary">#989D97</Color>
+    <Color x:Key="Soon502.Color.TextMuted">#6D726C</Color>
+
+    <Color x:Key="Soon502.Color.BrandOrange">#2F9E66</Color>
+    <Color x:Key="Soon502.Color.BrandOrangeBorder">#38B275</Color>
+    <Color x:Key="Soon502.Color.BrandOrangeHover">#41C281</Color>
+    <Color x:Key="Soon502.Color.BrandOrangeSoft">#2238B275</Color>
+    <Color x:Key="Soon502.Color.BrandOrangeTint">#1B2A21</Color>
+
+    <Color x:Key="Soon502.Color.Accent">#ECEDEB</Color>
+    <Color x:Key="Soon502.Color.AccentHover">#FFFFFF</Color>
+    <Color x:Key="Soon502.Color.AccentSubtle">#282B27</Color>
+    <Color x:Key="Soon502.Color.PrimaryFg">#141514</Color>
+
+    <Color x:Key="Soon502.Color.Success">#38B275</Color>
+    <Color x:Key="Soon502.Color.Info">#60A5FA</Color>
+    <Color x:Key="Soon502.Color.Warning">#E5A93C</Color>
+    <Color x:Key="Soon502.Color.Danger">#E55353</Color>
+
+    <SolidColorBrush x:Key="Soon502.Brush.Canvas" Color="{StaticResource Soon502.Color.Canvas}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Sidebar" Color="{StaticResource Soon502.Color.Sidebar}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Chrome" Color="{StaticResource Soon502.Color.Chrome}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Surface" Color="{StaticResource Soon502.Color.Surface}" />
+    <SolidColorBrush x:Key="Soon502.Brush.SurfaceElevated" Color="{StaticResource Soon502.Color.SurfaceElevated}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Input" Color="{StaticResource Soon502.Color.Input}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Border" Color="{StaticResource Soon502.Color.Border}" />
+    <SolidColorBrush x:Key="Soon502.Brush.BorderStrong" Color="{StaticResource Soon502.Color.BorderStrong}" />
+    <SolidColorBrush x:Key="Soon502.Brush.TextPrimary" Color="{StaticResource Soon502.Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Soon502.Brush.TextSecondary" Color="{StaticResource Soon502.Color.TextSecondary}" />
+    <SolidColorBrush x:Key="Soon502.Brush.TextMuted" Color="{StaticResource Soon502.Color.TextMuted}" />
+
+    <SolidColorBrush x:Key="Soon502.Brush.BrandOrange" Color="{StaticResource Soon502.Color.BrandOrange}" />
+    <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeBorder" Color="{StaticResource Soon502.Color.BrandOrangeBorder}" />
+    <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeHover" Color="{StaticResource Soon502.Color.BrandOrangeHover}" />
+    <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeSoft" Color="{StaticResource Soon502.Color.BrandOrangeSoft}" />
+    <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeTint" Color="{StaticResource Soon502.Color.BrandOrangeTint}" />
+
+    <SolidColorBrush x:Key="Soon502.Brush.Accent" Color="{StaticResource Soon502.Color.Accent}" />
+    <SolidColorBrush x:Key="Soon502.Brush.AccentHover" Color="{StaticResource Soon502.Color.AccentHover}" />
+    <SolidColorBrush x:Key="Soon502.Brush.AccentSubtle" Color="{StaticResource Soon502.Color.AccentSubtle}" />
+    <SolidColorBrush x:Key="Soon502.Brush.PrimaryFg" Color="{StaticResource Soon502.Color.PrimaryFg}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Success" Color="{StaticResource Soon502.Color.Success}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Info" Color="{StaticResource Soon502.Color.Info}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Warning" Color="{StaticResource Soon502.Color.Warning}" />
+    <SolidColorBrush x:Key="Soon502.Brush.Danger" Color="{StaticResource Soon502.Color.Danger}" />
+
+    <SolidColorBrush x:Key="Soon502.Brush.GlassRim" Color="#323631" />
+    <SolidColorBrush x:Key="Soon502.Brush.GlassLens" Color="#343834" />
+    <SolidColorBrush x:Key="Soon502.Brush.GlassHover" Color="#252825" />
+
+    <SolidColorBrush x:Key="Soon502.Brush.MdiGrid" Color="#171816" />
+
+    <DropShadowEffect x:Key="Soon502.Effect.WindowBackdropShadow" BlurRadius="22" ShadowDepth="5" Direction="270" Opacity="0.45" Color="#000000" />
+</ResourceDictionary>

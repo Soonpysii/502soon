@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>502Soon.Host</AssemblyName>
+    <RootNamespace>Soon502.Host</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\502Soon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\502Soon.ico" />
+    <Resource Include="Assets\502SoonIcon.png" />
+    <Resource Include="Assets\502SoonMarkLight.png" />
+    <Resource Include="Assets\502SoonMarkDark.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\502Soon.Harness.Abstractions\502Soon.Harness.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Core\502Soon.Harness.Core\502Soon.Harness.Core.csproj" />
+    <ProjectReference Include="..\..\Core\502Soon.UI.Kit\502Soon.UI.Kit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

@@ -67,9 +67,6 @@ if (Test-Path $registryPath) {
 
 if ([string]::IsNullOrWhiteSpace($hostSha)) {
     $zipFile = Join-Path $releasesDir "502Soon-$HostVersion-win-net48.zip"
-    if (-not (Test-Path $zipFile)) {
-        $zipFile = Join-Path $releasesDir "SoonpyToolbox-$HostVersion-win-net48.zip"
-    }
     if (Test-Path $zipFile) {
         $hostSha = (Get-FileHash -Path $zipFile -Algorithm SHA256).Hash.ToLowerInvariant()
         $hostSize = (Get-Item $zipFile).Length
@@ -82,7 +79,7 @@ foreach ($dir in $targetDirs) {
     if (-not (Test-Path $manifestPath)) { continue }
 
     $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    $stageDir = Join-Path ([System.IO.Path]::GetTempPath()) ("soonpy-stage-" + [Guid]::NewGuid().ToString("N"))
+    $stageDir = Join-Path ([System.IO.Path]::GetTempPath()) ("502soon-stage-" + [Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 
     try {
@@ -103,8 +100,8 @@ foreach ($dir in $targetDirs) {
         $depsDir = Join-Path $stageDir "deps"
         $extraDlls = Get-ChildItem $binDir -Filter "*.dll" | Where-Object {
             $_.Name -ne $manifest.entryAssembly -and
-            $_.Name -notlike "Soonpy.Harness.*" -and
-            $_.Name -ne "Soonpy.UI.Kit.dll" -and
+            $_.Name -notlike "502Soon.Harness.*" -and
+            $_.Name -ne "502Soon.UI.Kit.dll" -and
             $_.Name -ne "Newtonsoft.Json.dll"
         }
         if ($extraDlls.Count -gt 0) {

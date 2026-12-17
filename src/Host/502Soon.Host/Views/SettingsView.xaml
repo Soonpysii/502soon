@@ -1,0 +1,530 @@
+<UserControl x:Class="Soon502.Host.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kit="clr-namespace:Soon502.UI.Kit;assembly=502Soon.UI.Kit"
+             Background="{DynamicResource Soon502.Brush.Canvas}"
+             FontFamily="{DynamicResource Soon502.Font.UI}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="256" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource Soon502.Brush.Sidebar}"
+                BorderBrush="{DynamicResource Soon502.Brush.Border}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Height="42" BorderBrush="{DynamicResource Soon502.Brush.Border}" BorderThickness="0,0,0,1" Padding="10,0">
+                    <Button x:Name="BtnBack" HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Padding="8,5" Style="{DynamicResource Soon502.Style.Button.Ghost}"
+                            WindowChrome.IsHitTestVisibleInChrome="True" Click="OnBackClick">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <kit:LucideIcon Icon="arrow-left" Size="17" Margin="0,0,9,0"
+                                            IconBrush="{DynamicResource Soon502.Brush.TextSecondary}" />
+                            <TextBlock x:Name="TxtBack" Text="返回" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                       Foreground="{DynamicResource Soon502.Brush.TextPrimary}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Border>
+
+                <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" Padding="10,14">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtGroupApp" Text="应用" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                                   Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="10,0,0,6" />
+
+                        <Button x:Name="NavGeneral" HorizontalContentAlignment="Left" Padding="10,7" Margin="0,0,0,2"
+                                Style="{DynamicResource Soon502.Style.Button.Ghost}" Click="OnSelectGeneral">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <kit:LucideIcon x:Name="IconNavGeneral" Icon="settings" Size="18.5" Margin="0,0,11,0" />
+                                <TextBlock x:Name="TxtNavGeneral" Text="通用" FontSize="{DynamicResource Soon502.FontSize.Base}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavAppearance" HorizontalContentAlignment="Left" Padding="10,7" Margin="0,0,0,2"
+                                Style="{DynamicResource Soon502.Style.Button.Ghost}" Click="OnSelectAppearance">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <kit:LucideIcon x:Name="IconNavAppearance" Icon="palette" Size="18.5" Margin="0,0,11,0" />
+                                <TextBlock x:Name="TxtNavAppearance" Text="外观" FontSize="{DynamicResource Soon502.FontSize.Base}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavTools" HorizontalContentAlignment="Left" Padding="10,7" Margin="0,0,0,2"
+                                Style="{DynamicResource Soon502.Style.Button.Ghost}" Click="OnSelectTools">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <kit:LucideIcon x:Name="IconNavTools" Icon="blocks" Size="18.5" Margin="0,0,11,0" />
+                                <TextBlock x:Name="TxtNavTools" Text="工具管理" FontSize="{DynamicResource Soon502.FontSize.Base}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavAbout" HorizontalContentAlignment="Left" Padding="10,7" Margin="0,0,0,18"
+                                Style="{DynamicResource Soon502.Style.Button.Ghost}" Click="OnSelectAbout">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <kit:LucideIcon x:Name="IconNavAbout" Icon="info" Size="18.5" Margin="0,0,11,0" />
+                                <TextBlock x:Name="TxtNavAbout" Text="关于" FontSize="{DynamicResource Soon502.FontSize.Base}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock x:Name="TxtGroupSupport" Text="支持" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                                   Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="10,0,0,6" />
+
+                        <Button x:Name="NavHelp" HorizontalContentAlignment="Left" Padding="10,7"
+                                Style="{DynamicResource Soon502.Style.Button.Ghost}" Click="OnSelectHelp">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <kit:LucideIcon x:Name="IconNavHelp" Icon="circle-question-mark" Size="18.5" Margin="0,0,11,0" />
+                                <TextBlock x:Name="TxtNavHelp" Text="帮助与支持" FontSize="{DynamicResource Soon502.FontSize.Base}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Background="{DynamicResource Soon502.Brush.Canvas}">
+
+            <ScrollViewer x:Name="PanelGeneral" Focusable="False" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Padding="56,42,56,48">
+                <StackPanel MaxWidth="720" HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="TxtGenTitle" Text="通用" FontSize="{DynamicResource Soon502.FontSize.Title}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="0,0,0,24" />
+
+                    <TextBlock x:Name="TxtGenGroup1" Text="常规" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="4,0,0,10" />
+
+                    <Border Style="{DynamicResource Soon502.Style.Card}" Padding="0">
+                        <StackPanel>
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtLangSec" Text="语言" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtLangDesc" Text="界面显示语言" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Border Grid.Column="1" VerticalAlignment="Center" CornerRadius="16" Padding="3"
+                                        Background="{DynamicResource Soon502.Brush.SurfaceElevated}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="BtnLangZh" Content="简体中文" Height="28" MinWidth="76" Padding="14,0" Margin="0,0,2,0"
+                                                Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnPickLangZh" />
+                                        <Button x:Name="BtnLangEn" Content="English" Height="28" MinWidth="76" Padding="14,0"
+                                                Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnPickLangEn" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtDiagRowTitle" Text="诊断日志" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtDiagRowDesc" Text="硬件与工具运行事件" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button x:Name="BtnOpenDiagGen" Grid.Column="1" Content="查看" Height="32" MinWidth="68" Padding="16,0"
+                                        VerticalAlignment="Center" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnToggleDiagnosticsClick" />
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtDirRowTitle" Text="数据目录" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtDirRowDesc" Text="本地工具与配置路径" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button x:Name="BtnOpenDirGen" Grid.Column="1" Content="打开" Height="32" MinWidth="68" Padding="16,0"
+                                        VerticalAlignment="Center" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenInstallDirClick" />
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtResetTitle" Text="恢复默认" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtResetDesc" Text="重置应用偏好设置" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button x:Name="BtnResetDefaults" Grid.Column="1" Content="重置" Height="32" MinWidth="68" Padding="16,0"
+                                        VerticalAlignment="Center" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnResetDefaultsClick" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="PanelAppearance" Visibility="Collapsed" Focusable="False" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Padding="56,42,56,48">
+                <StackPanel MaxWidth="720" HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="TxtAppTitle" Text="外观" FontSize="{DynamicResource Soon502.FontSize.Title}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="0,0,0,24" />
+
+                    <TextBlock x:Name="TxtThemeSec" Text="主题" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="4,0,0,10" />
+
+                    <Border Style="{DynamicResource Soon502.Style.Card}" Padding="16" Margin="0,0,0,26">
+                        <UniformGrid Columns="5">
+                            <Border x:Name="CardThemeLight" Margin="0,0,8,0" Padding="7" CornerRadius="11"
+                                    BorderThickness="1.5" Background="Transparent"
+                                    BorderBrush="Transparent" Cursor="Hand" MouseLeftButtonUp="OnPickThemeLight">
+                                <StackPanel>
+                                    <Border Height="64" CornerRadius="7" BorderBrush="#E4E4E7" BorderThickness="1" Background="#FFFFFF" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#F4F4F5" Padding="5,8">
+                                                <StackPanel>
+                                                    <Border Height="2.5" Width="13" CornerRadius="1" Background="#A1A1AA" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="9" CornerRadius="1" Background="#D4D4D8" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="11" CornerRadius="1" Background="#D4D4D8" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Grid Grid.Column="1" Margin="7">
+                                                <StackPanel>
+                                                    <Border Height="3" Width="32" CornerRadius="1.5" Background="#3F3F46" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="50" CornerRadius="1" Background="#D4D4D8" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                                <Border Width="26" Height="6" CornerRadius="3" Background="#1D7A4F" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Light" FontSize="12.5" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="2,7,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="CardThemeWarm" Margin="0,0,8,0" Padding="7" CornerRadius="11"
+                                    BorderThickness="1.5" Background="Transparent"
+                                    BorderBrush="Transparent" Cursor="Hand" MouseLeftButtonUp="OnPickThemeWarm">
+                                <StackPanel>
+                                    <Border Height="64" CornerRadius="7" BorderBrush="#E6E4DE" BorderThickness="1" Background="#FFFFFF" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#F2F1EE" Padding="5,8">
+                                                <StackPanel>
+                                                    <Border Height="2.5" Width="13" CornerRadius="1" Background="#A8A29E" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="9" CornerRadius="1" Background="#D6D3D1" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="11" CornerRadius="1" Background="#D6D3D1" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Grid Grid.Column="1" Margin="7">
+                                                <StackPanel>
+                                                    <Border Height="3" Width="32" CornerRadius="1.5" Background="#44403C" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="50" CornerRadius="1" Background="#D6D3D1" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                                <Border Width="26" Height="6" CornerRadius="3" Background="#D96B27" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Warm" FontSize="12.5" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="2,7,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="CardThemeDark" Margin="0,0,8,0" Padding="7" CornerRadius="11"
+                                    BorderThickness="1.5" Background="Transparent"
+                                    BorderBrush="Transparent" Cursor="Hand" MouseLeftButtonUp="OnPickThemeDark">
+                                <StackPanel>
+                                    <Border Height="64" CornerRadius="7" BorderBrush="#2E312D" BorderThickness="1" Background="#1C1D1B" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#141514" Padding="5,8">
+                                                <StackPanel>
+                                                    <Border Height="2.5" Width="13" CornerRadius="1" Background="#6E736C" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="9" CornerRadius="1" Background="#3A3D39" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="11" CornerRadius="1" Background="#3A3D39" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Grid Grid.Column="1" Margin="7">
+                                                <StackPanel>
+                                                    <Border Height="3" Width="32" CornerRadius="1.5" Background="#C7CBC6" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="50" CornerRadius="1" Background="#464A45" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                                <Border Width="26" Height="6" CornerRadius="3" Background="#2F9E66" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Dark" FontSize="12.5" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="2,7,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="CardThemeZinc" Margin="0,0,8,0" Padding="7" CornerRadius="11"
+                                    BorderThickness="1.5" Background="Transparent"
+                                    BorderBrush="Transparent" Cursor="Hand" MouseLeftButtonUp="OnPickThemeZinc">
+                                <StackPanel>
+                                    <Border Height="64" CornerRadius="7" BorderBrush="#27272A" BorderThickness="1" Background="#111113" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#18181B" Padding="5,8">
+                                                <StackPanel>
+                                                    <Border Height="2.5" Width="13" CornerRadius="1" Background="#71717A" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="9" CornerRadius="1" Background="#3F3F46" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="11" CornerRadius="1" Background="#3F3F46" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Grid Grid.Column="1" Margin="7">
+                                                <StackPanel>
+                                                    <Border Height="3" Width="32" CornerRadius="1.5" Background="#D4D4D8" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="50" CornerRadius="1" Background="#52525B" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                                <Border Width="26" Height="6" CornerRadius="3" Background="#E4E4E7" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Zinc" FontSize="12.5" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="2,7,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="CardThemeClaude" Margin="0" Padding="7" CornerRadius="11"
+                                    BorderThickness="1.5" Background="Transparent"
+                                    BorderBrush="Transparent" Cursor="Hand" MouseLeftButtonUp="OnPickThemeClaude">
+                                <StackPanel>
+                                    <Border Height="64" CornerRadius="7" BorderBrush="#35332E" BorderThickness="1" Background="#1F1E1C" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#181715" Padding="5,8">
+                                                <StackPanel>
+                                                    <Border Height="2.5" Width="13" CornerRadius="1" Background="#78716C" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="9" CornerRadius="1" Background="#44403C" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="11" CornerRadius="1" Background="#44403C" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Grid Grid.Column="1" Margin="7">
+                                                <StackPanel>
+                                                    <Border Height="3" Width="32" CornerRadius="1.5" Background="#D6D3D1" HorizontalAlignment="Left" Margin="0,0,0,5" />
+                                                    <Border Height="2.5" Width="50" CornerRadius="1" Background="#57534E" HorizontalAlignment="Left" />
+                                                </StackPanel>
+                                                <Border Width="26" Height="6" CornerRadius="3" Background="#D97757" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Claude" FontSize="12.5" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="2,7,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </Border>
+
+                    <TextBlock x:Name="TxtFontSec" Text="字体" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="4,0,0,10" />
+
+                    <Border Style="{DynamicResource Soon502.Style.Card}" Padding="0">
+                        <StackPanel>
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtUiFontLabel" Text="界面字体" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtUiFontDesc" Text="用于整个应用" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <ComboBox x:Name="CmbUiFont" Grid.Column="1" Width="244" VerticalAlignment="Center"
+                                          SelectionChanged="OnFontSettingsChanged" />
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtUiSizeLabel" Text="界面字号" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtUiSizeDesc" Text="用于导航、控件和标签" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox x:Name="CmbUiFontSize" Width="76" SelectionChanged="OnFontSettingsChanged" />
+                                    <TextBlock Text="px" FontSize="{DynamicResource Soon502.FontSize.Sm}" Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtMonoFontLabel" Text="等宽字体" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtMonoFontDesc" Text="用于报文、终端和日志输出" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <ComboBox x:Name="CmbMonoFont" Grid.Column="1" Width="244" VerticalAlignment="Center"
+                                          SelectionChanged="OnFontSettingsChanged" />
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtMonoSizeLabel" Text="等宽字号" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtMonoSizeDesc" Text="用于报文和日志输出" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox x:Name="CmbMonoFontSize" Width="76" SelectionChanged="OnFontSettingsChanged" />
+                                    <TextBlock Text="px" FontSize="{DynamicResource Soon502.FontSize.Sm}" Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+
+                            <Border Padding="20,14" Background="{DynamicResource Soon502.Brush.Input}" CornerRadius="0,0,13,13">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtFontPreviewUi" Text="502速连 — 工业通讯的工具箱，很小，很全，都能用上！"
+                                               FontFamily="{DynamicResource Soon502.Font.UI}"
+                                               FontSize="{DynamicResource Soon502.FontSize.Base}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock Text="TX 20:15:08.120  01 03 00 00 00 0A C5 CD"
+                                               FontFamily="{DynamicResource Soon502.Font.Mono}"
+                                               FontSize="{DynamicResource Soon502.FontSize.Mono}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextSecondary}" Margin="0,5,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid x:Name="PanelTools" Visibility="Collapsed" Margin="56,42,56,28">
+                <ContentControl x:Name="ToolManagerHost" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Grid>
+
+            <ScrollViewer x:Name="PanelAbout" Visibility="Collapsed" Focusable="False" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Padding="56,42,56,48">
+                <StackPanel MaxWidth="720" HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="TxtAboutTitle" Text="关于" FontSize="{DynamicResource Soon502.FontSize.Title}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="0,0,0,24" />
+
+                    <Border Style="{DynamicResource Soon502.Style.Card}" Padding="0">
+                        <StackPanel>
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Image Source="{DynamicResource Soon502.Image.BrandMark}"
+                                               Height="24" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                                               VerticalAlignment="Center" Margin="0,0,10,0" />
+                                        <TextBlock Text="502速连" FontSize="{DynamicResource Soon502.FontSize.Lg}" FontWeight="SemiBold" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" VerticalAlignment="Center" />
+                                        <TextBlock Text="502Soon" FontSize="{DynamicResource Soon502.FontSize.Sm}" Foreground="{DynamicResource Soon502.Brush.TextMuted}" VerticalAlignment="Center" Margin="8,2,0,0" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="TxtAboutSlogan" Text="工业通讯的工具箱，很小，很全，都能用上！" FontSize="{DynamicResource Soon502.FontSize.Sm}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <TextBlock x:Name="TxtAboutVersionV" Grid.Column="1" Text="v1.1.10" FontFamily="{DynamicResource Soon502.Font.UI}" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock x:Name="TxtAboutUpdateK" Text="版本更新" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock x:Name="TxtAboutUpdateStatus" Text="手动检查软件新版本（已安装工具与配置完整保留）" FontSize="{DynamicResource Soon502.FontSize.Sm}"
+                                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button x:Name="BtnCheckAppUpdate" Grid.Column="1" Content="检查更新" Height="32" MinWidth="84" Padding="16,0"
+                                        VerticalAlignment="Center" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnCheckAppUpdateClick" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <Grid Margin="20,15">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TxtAboutWebsiteK" Grid.Column="0" Text="官方网站" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="https://soonpysii.com/" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <Button Grid.Column="2" Content="打开" Height="30" MinWidth="62" Padding="14,0" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenWebsiteClick" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <Grid Margin="20,15">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TxtAboutGithubK" Grid.Column="0" Text="GitHub 仓库" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="https://github.com/Soonpysii/502soon" FontSize="{DynamicResource Soon502.FontSize.Base}" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <Button Grid.Column="2" Content="打开" Height="30" MinWidth="62" Padding="14,0" Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenGithubClick" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="PanelHelp" Visibility="Collapsed" Focusable="False" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Padding="56,42,56,48">
+                <StackPanel MaxWidth="720" HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="TxtHelpTitle" Text="帮助与支持" FontSize="{DynamicResource Soon502.FontSize.Title}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" Margin="0,0,0,24" />
+
+                    <TextBlock x:Name="TxtHelpGroup1" Text="使用说明" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="4,0,0,10" />
+
+                    <Border Style="{DynamicResource Soon502.Style.Card}" Padding="0" Margin="0,0,0,26">
+                        <StackPanel>
+                            <StackPanel Margin="20,16">
+                                <TextBlock Text="多窗口布局" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                <TextBlock Text="点击侧栏工具右侧加号新建窗口（最多 9 个），多窗口模式下支持 1 → 4 → 6 → 9 自动阶梯排列。"
+                                           TextWrapping="Wrap" FontSize="{DynamicResource Soon502.FontSize.Sm}" LineHeight="20" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <StackPanel Margin="20,16">
+                                <TextBlock Text="工具安装与版本管理" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                <TextBlock Text="在「设置 → 工具管理」中可从官网在线安装，或通过「加载文件夹」「导入 .spkg」离线安装、升级与卸载。"
+                                           TextWrapping="Wrap" FontSize="{DynamicResource Soon502.FontSize.Sm}" LineHeight="20" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <StackPanel Margin="20,16">
+                                <TextBlock Text="硬件故障隔离" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                <TextBlock Text="单个窗口或设备链路发生拔插与异常时自动隔离在当前窗口内，不影响其他调试链路与主程序运行。"
+                                           TextWrapping="Wrap" FontSize="{DynamicResource Soon502.FontSize.Sm}" LineHeight="20" Foreground="{DynamicResource Soon502.Brush.TextSecondary}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="TxtHelpGroup2" Text="排查" FontSize="{DynamicResource Soon502.FontSize.Xs}" FontWeight="Normal"
+                               Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="4,0,0,10" />
+
+                    <Border Style="{DynamicResource Soon502.Style.Card}" Padding="0">
+                        <StackPanel>
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock Text="诊断日志" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock Text="查看硬件热拔插与工具运行日志" FontSize="{DynamicResource Soon502.FontSize.Sm}" Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="查看" Height="32" MinWidth="68" Padding="16,0" VerticalAlignment="Center"
+                                        Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnToggleDiagnosticsClick" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
+                            <Grid Margin="20,16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock Text="安装目录" FontSize="{DynamicResource Soon502.FontSize.Base}" FontWeight="Normal" Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
+                                    <TextBlock Text="访问本地工具包与配置文件" FontSize="{DynamicResource Soon502.FontSize.Sm}" Foreground="{DynamicResource Soon502.Brush.TextMuted}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="打开" Height="32" MinWidth="68" Padding="16,0" VerticalAlignment="Center"
+                                        Style="{DynamicResource Soon502.Style.Button.Pill}" Click="OnOpenInstallDirClick" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

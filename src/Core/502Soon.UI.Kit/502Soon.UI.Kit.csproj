@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>502Soon.UI.Kit</AssemblyName>
+    <RootNamespace>Soon502.UI.Kit</RootNamespace>
+    <!-- Stable UI kit assembly version aligned with ABI 1.0 -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\502Soon.Harness.Abstractions\502Soon.Harness.Abstractions.csproj" />
+    <ProjectReference Include="..\502Soon.Harness.Core\502Soon.Harness.Core.csproj" />
+  </ItemGroup>
+</Project>

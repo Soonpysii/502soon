@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>502Soon.Plugin.EtherNetIp</AssemblyName>
+    <RootNamespace>Soon502.Plugin.EtherNetIp</RootNamespace>
+    <Version>1.0.4</Version>
+    <FileVersion>1.0.4.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\502Soon.Harness.Abstractions\502Soon.Harness.Abstractions.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\502Soon.Harness.Core\502Soon.Harness.Core.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\502Soon.UI.Kit\502Soon.UI.Kit.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\odva-vendors.dat.gz" LogicalName="Soon502.Plugin.EtherNetIp.Data.odva-vendors.dat.gz" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="manifest.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

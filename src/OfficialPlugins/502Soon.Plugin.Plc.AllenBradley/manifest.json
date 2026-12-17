@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.plc.allenbradley",
+  "name": "罗克韦尔",
+  "version": "1.0.0",
+  "contractApiVersion": "1.0",
+  "minHostVersion": "1.0.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "AB",
+  "description": "罗克韦尔 Allen-Bradley ControlLogix / CompactLogix / Micro800 EtherNet/IP CIP 标签读写插件",
+  "entryAssembly": "502Soon.Plugin.Plc.AllenBradley.dll",
+  "entryType": "Soon502.Plugin.Plc.AllenBradley.AllenBradleyPlcPlugin",
+  "dependencies": ["502soon.plugin.plc-core"]
+}

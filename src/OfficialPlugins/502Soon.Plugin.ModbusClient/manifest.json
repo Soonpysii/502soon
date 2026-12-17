@@ -1,0 +1,14 @@
+﻿{
+  "id": "502soon.plugin.modbus-client",
+  "name": "Modbus 主站",
+  "version": "1.0.3",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "modbus",
+  "author": "502Soon",
+  "iconGlyph": "activity",
+  "description": "Modbus TCP / RTU / ASCII / RTU-Over-TCP / UDP 全协议主站调试客户端，支持多点位轮询监控与多字节序解析",
+  "entryAssembly": "502Soon.Plugin.ModbusClient.dll",
+  "entryType": "Soon502.Plugin.ModbusClient.ModbusClientPlugin",
+  "dependencies": []
+}

@@ -11,18 +11,18 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $websiteDir = Join-Path $root "website"
 $releasesDir = Join-Path $websiteDir "releases"
-$distHostDir = Join-Path $root "dist\SoonpyToolbox"
+$distHostDir = Join-Path $root "dist\502SoonToolbox"
 
 Write-Host "=== [Host] Building 502速连 / 502Soon v$HostVersion (ABI v$ContractApiVersion / $Configuration) ===" -ForegroundColor Cyan
 $hostProjects = @(
-    "src\Host\Soonpy.Host\Soonpy.Host.csproj"
+    "src\Host\502Soon.Host\502Soon.Host.csproj"
 )
 foreach ($proj in $hostProjects) {
     dotnet build (Join-Path $root $proj) -c $Configuration
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $proj" }
 }
 
-$runningTarget = Get-Process -Name "Soonpy.Host" -ErrorAction SilentlyContinue | Where-Object {
+$runningTarget = Get-Process -Name "502Soon.Host" -ErrorAction SilentlyContinue | Where-Object {
     try { $_.MainModule.FileName -like "$distHostDir*" } catch { $false }
 }
 $stageOnly = $false
@@ -37,14 +37,14 @@ if ($runningTarget) {
 }
 
 $targetStageDir = if ($stageOnly) {
-    Join-Path ([System.IO.Path]::GetTempPath()) ("soonpy-stage-" + [Guid]::NewGuid().ToString("N"))
+    Join-Path ([System.IO.Path]::GetTempPath()) ("502soon-stage-" + [Guid]::NewGuid().ToString("N"))
 } else {
     $distHostDir
 }
 
 $savedTemp = $null
 if (-not $stageOnly -and -not $Clean -and (Test-Path $distHostDir)) {
-    $savedTemp = Join-Path ([System.IO.Path]::GetTempPath()) ("soonpy-keep-" + [Guid]::NewGuid().ToString("N"))
+    $savedTemp = Join-Path ([System.IO.Path]::GetTempPath()) ("502soon-keep-" + [Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $savedTemp -Force | Out-Null
     foreach ($keep in @("plugins", "config")) {
         $p = Join-Path $distHostDir $keep
@@ -58,7 +58,7 @@ New-Item -ItemType Directory -Path (Join-Path $targetStageDir "builtin-plugins")
 New-Item -ItemType Directory -Path (Join-Path $targetStageDir "plugins") -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $targetStageDir "config") -Force | Out-Null
 
-$hostBin = Join-Path $root "src\Host\Soonpy.Host\bin\$Configuration\net48"
+$hostBin = Join-Path $root "src\Host\502Soon.Host\bin\$Configuration\net48"
 $legacyHostBuiltin = Join-Path $hostBin "builtin-plugins"
 if (Test-Path $legacyHostBuiltin) { Remove-Item $legacyHostBuiltin -Recurse -Force }
 
@@ -71,8 +71,8 @@ Get-ChildItem -Path $hostBin | Where-Object {
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $packagesDir = Join-Path $websiteDir "packages"
 $defaultPreinstalled = @(
-    @{ Id = "soonpy.plugin.serial";  Filter = "Serial" },
-    @{ Id = "soonpy.plugin.network"; Filter = "Network" }
+    @{ Id = "502soon.plugin.serial";  Filter = "Serial" },
+    @{ Id = "502soon.plugin.network"; Filter = "Network" }
 )
 foreach ($seed in $defaultPreinstalled) {
     $spkg = Get-ChildItem -Path $packagesDir -Filter "$($seed.Id)-*.spkg" -ErrorAction SilentlyContinue |
@@ -84,7 +84,7 @@ foreach ($seed in $defaultPreinstalled) {
     }
     if (-not $spkg) { throw "Missing pre-installed package for $($seed.Id)" }
 
-    $tmpExtract = Join-Path ([System.IO.Path]::GetTempPath()) ("soonpy-seed-" + [Guid]::NewGuid().ToString("N"))
+    $tmpExtract = Join-Path ([System.IO.Path]::GetTempPath()) ("502soon-seed-" + [Guid]::NewGuid().ToString("N"))
     try {
         [System.IO.Compression.ZipFile]::ExtractToDirectory($spkg.FullName, $tmpExtract)
         $m = Get-Content (Join-Path $tmpExtract "manifest.json") -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -103,7 +103,6 @@ foreach ($seed in $defaultPreinstalled) {
 New-Item -ItemType Directory -Path $releasesDir -Force | Out-Null
 $hostZipName = "502Soon-$HostVersion-win-net48.zip"
 $hostZipPath = Join-Path $releasesDir $hostZipName
-Get-ChildItem $releasesDir -Filter "SoonpyToolbox-*.zip" -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item $_.FullName -Force }
 Get-ChildItem $releasesDir -Filter "502Soon-*.zip" -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item $_.FullName -Force }
 [System.IO.Compression.ZipFile]::CreateFromDirectory($targetStageDir, $hostZipPath)
 $hostSha = (Get-FileHash -Path $hostZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -145,4 +144,4 @@ if (Test-Path $registryPath) {
     $updated | ConvertTo-Json -Depth 6 | Set-Content -Path $registryPath -Encoding UTF8
 }
 
-Write-Host ("502速连 v{0} ready: {1}\Soonpy.Host.exe  ({2:N1} KB, SHA256: {3}...)" -f $HostVersion, $distHostDir, ($hostSize / 1KB), $hostSha.Substring(0, 12)) -ForegroundColor Green
+Write-Host ("502速连 v{0} ready: {1}\502Soon.Host.exe  ({2:N1} KB, SHA256: {3}...)" -f $HostVersion, $distHostDir, ($hostSize / 1KB), $hostSha.Substring(0, 12)) -ForegroundColor Green

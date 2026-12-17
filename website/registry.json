@@ -1,16 +1,16 @@
 ﻿{
     "schemaVersion":  1,
     "contractApiVersion":  "1.1",
-    "updatedAt":  "2026-12-17 20:47:36",
-    "hostLatestVersion":  "1.1.12",
+    "updatedAt":  "2026-12-17 21:15:09",
+    "hostLatestVersion":  "1.2.0",
     "hostContractApiVersion":  "1.1",
-    "hostDownloadUrl":  "releases/502Soon-1.1.12-win-net48.zip",
-    "hostSha256":  "26b9db9ad689cc0d7592468d7b407ab3906e351997de0323c4f4cd5fa1e840d8",
-    "hostSizeBytes":  680668,
-    "hostReleaseNotes":  "品牌升级为 502速连 / 502Soon：全新口号与官网标识，保留原有插件 ABI 与已安装工具兼容",
+    "hostDownloadUrl":  "releases/502Soon-1.2.0-win-net48.zip",
+    "hostSha256":  "5b231ca844bd9905fb8c23881572d25b9edf60e866493696bbe68fb318846416",
+    "hostSizeBytes":  681315,
+    "hostReleaseNotes":  "502Soon 统一架构：全部程序集、进程、插件标识与安装目录统一为 502Soon；界面精简与关于页官网/GitHub 入口更新",
     "plugins":  [
                     {
-                        "id":  "soonpy.plugin.airdrop",
+                        "id":  "502soon.plugin.airdrop",
                         "name":  "隔空快传",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.1",
@@ -22,12 +22,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.airdrop-1.0.0.spkg",
-                        "sha256":  "c41213920d2f6a5b186d3d9d22ccc8edffca85a745c03646b4dc1cc6f3dce655",
-                        "sizeBytes":  72228
+                        "downloadUrl":  "packages/502soon.plugin.airdrop-1.0.0.spkg",
+                        "sha256":  "abdbc2895c5570132049a028f1567c3d4cf1f4e693a393eea769c81d4ea2638c",
+                        "sizeBytes":  72398
                     },
                     {
-                        "id":  "soonpy.plugin.eip-io",
+                        "id":  "502soon.plugin.eip-io",
                         "name":  "EtherNet/IP I/O 调试",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.1",
@@ -39,12 +39,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.eip-io-1.0.0.spkg",
-                        "sha256":  "594c412a5401f054c768d3318a4664bab521196e91f77666032d66b5b14cdb90",
-                        "sizeBytes":  34169
+                        "downloadUrl":  "packages/502soon.plugin.eip-io-1.0.0.spkg",
+                        "sha256":  "d19f22171bb1478a9fe41a792072d5b7e3f153abf5070ebb4bdcc5c6b7748642",
+                        "sizeBytes":  34300
                     },
                     {
-                        "id":  "soonpy.plugin.eip-scanner",
+                        "id":  "502soon.plugin.eip-scanner",
                         "name":  "EtherNet/IP 器件检索",
                         "version":  "1.0.5",
                         "contractApiVersion":  "1.1",
@@ -56,12 +56,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.eip-scanner-1.0.5.spkg",
-                        "sha256":  "ef245328becb5a83dd9daad1fa9b2cc1e0afeb72485063d9f20c03301735685b",
-                        "sizeBytes":  41939
+                        "downloadUrl":  "packages/502soon.plugin.eip-scanner-1.0.5.spkg",
+                        "sha256":  "0f0cce1a41d86c309fd119b132f6f96c37064d5dbce194aaf21a378a1a63f5d9",
+                        "sizeBytes":  42050
                     },
                     {
-                        "id":  "soonpy.plugin.inovance-eip",
+                        "id":  "502soon.plugin.inovance-eip",
                         "name":  "汇川 EIP 标签",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.1",
@@ -73,12 +73,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.inovance-eip-1.0.0.spkg",
-                        "sha256":  "35bcb79bdbaf8476fc3e1b9bfe333122a82928d2301372c0d34ec81d73c9b974",
-                        "sizeBytes":  1631631
+                        "downloadUrl":  "packages/502soon.plugin.inovance-eip-1.0.0.spkg",
+                        "sha256":  "4e5990403962a65096acfa10b18f3d0867417b2edc29e12c6c1fdb6db69c8f04",
+                        "sizeBytes":  1631744
                     },
                     {
-                        "id":  "soonpy.plugin.ip-scanner",
+                        "id":  "502soon.plugin.ip-scanner",
                         "name":  "网络检索",
                         "version":  "1.0.4",
                         "contractApiVersion":  "1.1",
@@ -90,12 +90,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.ip-scanner-1.0.4.spkg",
-                        "sha256":  "e34f694e65761d9e18f592d19fc603c628e88935803eecca9361cdb03deaffc6",
-                        "sizeBytes":  623581
+                        "downloadUrl":  "packages/502soon.plugin.ip-scanner-1.0.4.spkg",
+                        "sha256":  "abf461ac3c26b6e7eb769486d9ed2732c187cfc64b48e409f641e19b8703400b",
+                        "sizeBytes":  623714
                     },
                     {
-                        "id":  "soonpy.plugin.modbus-client",
+                        "id":  "502soon.plugin.modbus-client",
                         "name":  "Modbus 主站",
                         "version":  "1.0.3",
                         "contractApiVersion":  "1.1",
@@ -107,12 +107,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.modbus-client-1.0.3.spkg",
-                        "sha256":  "2a5919238e72d4561d3d77d729f9ee6629bd8833e222369e1ddcc0ae80dae6c6",
-                        "sizeBytes":  1010570
+                        "downloadUrl":  "packages/502soon.plugin.modbus-client-1.0.3.spkg",
+                        "sha256":  "7bcc1c83bdcc5d9c0f1920c9078b12c0cd42ab8f5d11f110dde892818c6e386a",
+                        "sizeBytes":  1010708
                     },
                     {
-                        "id":  "soonpy.plugin.modbus-server",
+                        "id":  "502soon.plugin.modbus-server",
                         "name":  "Modbus 从站",
                         "version":  "1.0.2",
                         "contractApiVersion":  "1.1",
@@ -124,12 +124,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.modbus-server-1.0.2.spkg",
-                        "sha256":  "a9d527401f2e18711b3c821d8d3ae37c082a0b3bf7d71377d1fc8cce9aa00eba",
-                        "sizeBytes":  1004044
+                        "downloadUrl":  "packages/502soon.plugin.modbus-server-1.0.2.spkg",
+                        "sha256":  "a31a13fb3e3b09c163baeb190ca0f99c358752733a283a0f1e9b77ee9b6c32cc",
+                        "sizeBytes":  1004200
                     },
                     {
-                        "id":  "soonpy.plugin.network",
+                        "id":  "502soon.plugin.network",
                         "name":  "网口调试",
                         "version":  "1.0.3",
                         "contractApiVersion":  "1.1",
@@ -141,12 +141,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.network-1.0.3.spkg",
-                        "sha256":  "a677917b29d0529821013ffd042b3cb2706cb9bc7aa8645481cd643c0ad752b6",
-                        "sizeBytes":  20809
+                        "downloadUrl":  "packages/502soon.plugin.network-1.0.3.spkg",
+                        "sha256":  "3c42630e57a769e91f0d244d6f14cfd18c2d8006b8c0b0baffe82772e94c4d35",
+                        "sizeBytes":  20936
                     },
                     {
-                        "id":  "soonpy.plugin.plc.allenbradley",
+                        "id":  "502soon.plugin.plc.allenbradley",
                         "name":  "罗克韦尔",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.0",
@@ -156,14 +156,14 @@
                         "author":  "502Soon",
                         "iconGlyph":  "AB",
                         "dependencies":  [
-                                             "soonpy.plugin.plc-core"
+                                             "502soon.plugin.plc-core"
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc.allenbradley-1.0.0.spkg",
-                        "sha256":  "1aecadf26587f5edfe70e03d2c55a078f110d4d312534744eab58b0b97773a15",
-                        "sizeBytes":  9026
+                        "downloadUrl":  "packages/502soon.plugin.plc.allenbradley-1.0.0.spkg",
+                        "sha256":  "0a793cab194d1a17b247a7ef52984e8f2c385a0a39164a0ed063e6a2d074ec26",
+                        "sizeBytes":  12451
                     },
                     {
-                        "id":  "soonpy.plugin.plc.inovance",
+                        "id":  "502soon.plugin.plc.inovance",
                         "name":  "汇川",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.0",
@@ -173,14 +173,14 @@
                         "author":  "502Soon",
                         "iconGlyph":  "IN",
                         "dependencies":  [
-                                             "soonpy.plugin.plc-core"
+                                             "502soon.plugin.plc-core"
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc.inovance-1.0.0.spkg",
-                        "sha256":  "6c0f73b8206e22bbd6a1f3ae395c5cfee984094e5bc0f38f41fe041ac89812c6",
-                        "sizeBytes":  8313
+                        "downloadUrl":  "packages/502soon.plugin.plc.inovance-1.0.0.spkg",
+                        "sha256":  "80fbdcb5ea301a65a120c2018933689604dd209742c222d1e718cd121078b0b9",
+                        "sizeBytes":  11726
                     },
                     {
-                        "id":  "soonpy.plugin.plc.keyence",
+                        "id":  "502soon.plugin.plc.keyence",
                         "name":  "基恩士",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.0",
@@ -190,14 +190,14 @@
                         "author":  "502Soon",
                         "iconGlyph":  "KV",
                         "dependencies":  [
-                                             "soonpy.plugin.plc-core"
+                                             "502soon.plugin.plc-core"
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc.keyence-1.0.0.spkg",
-                        "sha256":  "8b74dab7b2c621ad3fe639e79392b1327fe890591542e548bda2d7b5d69485bd",
-                        "sizeBytes":  9807
+                        "downloadUrl":  "packages/502soon.plugin.plc.keyence-1.0.0.spkg",
+                        "sha256":  "e3742608f4f87f198c8ae686da8870e25d37b0a5badd42002f10586831fccd7e",
+                        "sizeBytes":  13233
                     },
                     {
-                        "id":  "soonpy.plugin.plc.melsec",
+                        "id":  "502soon.plugin.plc.melsec",
                         "name":  "三菱",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.0",
@@ -207,14 +207,14 @@
                         "author":  "502Soon",
                         "iconGlyph":  "MC",
                         "dependencies":  [
-                                             "soonpy.plugin.plc-core"
+                                             "502soon.plugin.plc-core"
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc.melsec-1.0.0.spkg",
-                        "sha256":  "373945d375fc582c13d95298691f63af59b4e8d9f6caebd04bfba2c840b9cb92",
-                        "sizeBytes":  6844
+                        "downloadUrl":  "packages/502soon.plugin.plc.melsec-1.0.0.spkg",
+                        "sha256":  "c78800ecc26e869a69e08541b91c32f2d4fa6db095b64ad979dfd61b500c73a1",
+                        "sizeBytes":  10273
                     },
                     {
-                        "id":  "soonpy.plugin.plc.omron",
+                        "id":  "502soon.plugin.plc.omron",
                         "name":  "欧姆龙",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.0",
@@ -224,14 +224,14 @@
                         "author":  "502Soon",
                         "iconGlyph":  "OM",
                         "dependencies":  [
-                                             "soonpy.plugin.plc-core"
+                                             "502soon.plugin.plc-core"
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc.omron-1.0.0.spkg",
-                        "sha256":  "4764ef44d645a10deec15511786891c1222032798c468c00fdb9888b6622bdf3",
-                        "sizeBytes":  8102
+                        "downloadUrl":  "packages/502soon.plugin.plc.omron-1.0.0.spkg",
+                        "sha256":  "5cb51dd735b4e11aa314b1c9929a8fb7137d4635be66ca28bdcddc4c25ac166f",
+                        "sizeBytes":  11536
                     },
                     {
-                        "id":  "soonpy.plugin.plc.siemens",
+                        "id":  "502soon.plugin.plc.siemens",
                         "name":  "西门子",
                         "version":  "1.0.0",
                         "contractApiVersion":  "1.0",
@@ -241,14 +241,14 @@
                         "author":  "502Soon",
                         "iconGlyph":  "S7",
                         "dependencies":  [
-                                             "soonpy.plugin.plc-core"
+                                             "502soon.plugin.plc-core"
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc.siemens-1.0.0.spkg",
-                        "sha256":  "e17e031c0f2022a01ae00af56e3e3e36b17781522885407bca5c9ddd936f22b8",
-                        "sizeBytes":  8219
+                        "downloadUrl":  "packages/502soon.plugin.plc.siemens-1.0.0.spkg",
+                        "sha256":  "5bb9687f73b3f8c6278e315396f96a8d6024024eda0fb61c73d7fded236e954b",
+                        "sizeBytes":  11641
                     },
                     {
-                        "id":  "soonpy.plugin.plc-core",
+                        "id":  "502soon.plugin.plc-core",
                         "name":  "PLC 核心引擎",
                         "version":  "1.0.5",
                         "contractApiVersion":  "1.1",
@@ -260,12 +260,12 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.plc-core-1.0.5.spkg",
-                        "sha256":  "723f2c82a414d8e52cf904577f9c5d6d9b2cce35d9edfc778ff00d6958aa59ca",
-                        "sizeBytes":  1027275
+                        "downloadUrl":  "packages/502soon.plugin.plc-core-1.0.5.spkg",
+                        "sha256":  "ae5da49991fe7336de6ce7190ca7293cdeb5c83056348aeea758310da0278793",
+                        "sizeBytes":  1027529
                     },
                     {
-                        "id":  "soonpy.plugin.serial",
+                        "id":  "502soon.plugin.serial",
                         "name":  "串口调试",
                         "version":  "1.0.1",
                         "contractApiVersion":  "1.1",
@@ -277,9 +277,9 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/soonpy.plugin.serial-1.0.1.spkg",
-                        "sha256":  "3d8599f6d4f57013af446af9ac05cb2d46fa2c25d1da3cc060eee057e9baf090",
-                        "sizeBytes":  14361
+                        "downloadUrl":  "packages/502soon.plugin.serial-1.0.1.spkg",
+                        "sha256":  "fe13a07934a80fce702bb2eb4be79144ae5666d62424297cc74be6c71aa3021a",
+                        "sizeBytes":  14478
                     }
                 ]
 }
