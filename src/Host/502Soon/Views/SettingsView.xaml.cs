@@ -218,9 +218,6 @@ namespace Soon502.Host.Views
             TxtMonoFontDesc.Text = en ? "Packets, terminal, and logs" : "报文、终端与日志";
             TxtMonoSizeLabel.Text = en ? "Monospace Size" : "等宽字号";
             TxtMonoSizeDesc.Text = en ? "Packet and log font size" : "报文与日志字号";
-            TxtFontPreviewUi.Text = en
-                ? "502Soon — Industrial communication toolbox, small, complete, all useful!"
-                : "502速连 — 工业通讯的工具箱，很小，很全，都能用上！";
 
             TxtAboutTitle.Text = en ? "About" : "关于";
             TxtAboutSlogan.Text = en

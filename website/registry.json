@@ -1,13 +1,13 @@
 ﻿{
     "schemaVersion":  1,
     "contractApiVersion":  "1.1",
-    "updatedAt":  "2026-12-17 21:22:06",
-    "hostLatestVersion":  "1.2.1",
+    "updatedAt":  "2026-12-17 21:38:43",
+    "hostLatestVersion":  "1.2.2",
     "hostContractApiVersion":  "1.1",
-    "hostDownloadUrl":  "releases/502Soon-1.2.1-win-net48.zip",
-    "hostSha256":  "e1948b23ec8a45c8e856e9507dbf1d20a0d1ca45b355fc0ce367e519c26248d4",
-    "hostSizeBytes":  681225,
-    "hostReleaseNotes":  "主程序可执行文件改为 502Soon.exe，移除 Host 后缀；其余 502Soon 统一架构与界面优化保持一致",
+    "hostDownloadUrl":  "releases/502Soon-1.2.2-win-net48.zip",
+    "hostSha256":  "234ab201b7659cbf00ad77000580f9dae3c236031c6b82dec4964fd5c870087e",
+    "hostSizeBytes":  681539,
+    "hostReleaseNotes":  "工具源默认改为官网 https://soonpysii.com/registry.json；侧边栏品牌 LOGO 与加号列居中对齐；欢迎页 502SOON 使用主题黄并优化字体渲染；移除外观页字体预览面板",
     "plugins":  [
                     {
                         "id":  "502soon.plugin.airdrop",

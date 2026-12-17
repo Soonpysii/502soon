@@ -18,6 +18,7 @@
     <Color x:Key="Soon502.Color.BrandOrangeHover">#41C281</Color>
     <Color x:Key="Soon502.Color.BrandOrangeSoft">#2238B275</Color>
     <Color x:Key="Soon502.Color.BrandOrangeTint">#1B2A21</Color>
+    <Color x:Key="Soon502.Color.BrandYellow">#F5C84C</Color>
 
     <Color x:Key="Soon502.Color.Accent">#ECEDEB</Color>
     <Color x:Key="Soon502.Color.AccentHover">#FFFFFF</Color>
@@ -46,6 +47,7 @@
     <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeHover" Color="{StaticResource Soon502.Color.BrandOrangeHover}" />
     <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeSoft" Color="{StaticResource Soon502.Color.BrandOrangeSoft}" />
     <SolidColorBrush x:Key="Soon502.Brush.BrandOrangeTint" Color="{StaticResource Soon502.Color.BrandOrangeTint}" />
+    <SolidColorBrush x:Key="Soon502.Brush.BrandYellow" Color="{StaticResource Soon502.Color.BrandYellow}" />
 
     <SolidColorBrush x:Key="Soon502.Brush.Accent" Color="{StaticResource Soon502.Color.Accent}" />
     <SolidColorBrush x:Key="Soon502.Brush.AccentHover" Color="{StaticResource Soon502.Color.AccentHover}" />

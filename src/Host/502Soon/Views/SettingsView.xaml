@@ -391,20 +391,7 @@
                                 </StackPanel>
                             </Grid>
 
-                            <Border Height="1" Background="{DynamicResource Soon502.Brush.Border}" />
 
-                            <Border Padding="20,14" Background="{DynamicResource Soon502.Brush.Input}" CornerRadius="0,0,13,13">
-                                <StackPanel>
-                                    <TextBlock x:Name="TxtFontPreviewUi" Text="502速连 — 工业通讯的工具箱，很小，很全，都能用上！"
-                                               FontFamily="{DynamicResource Soon502.Font.UI}"
-                                               FontSize="{DynamicResource Soon502.FontSize.Base}"
-                                               Foreground="{DynamicResource Soon502.Brush.TextPrimary}" />
-                                    <TextBlock Text="TX 20:15:08.120  01 03 00 00 00 0A C5 CD"
-                                               FontFamily="{DynamicResource Soon502.Font.Mono}"
-                                               FontSize="{DynamicResource Soon502.FontSize.Mono}"
-                                               Foreground="{DynamicResource Soon502.Brush.TextSecondary}" Margin="0,5,0,0" />
-                                </StackPanel>
-                            </Border>
                         </StackPanel>
                     </Border>
                 </StackPanel>

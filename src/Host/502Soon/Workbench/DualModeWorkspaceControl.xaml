@@ -10,7 +10,9 @@
                        Height="52" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
                        HorizontalAlignment="Center" Margin="0,0,0,14" />
                 <TextBlock Text="502SOON" FontSize="{DynamicResource Soon502.FontSize.Hero}" FontWeight="SemiBold"
-                           Foreground="{DynamicResource Soon502.Brush.TextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,28" />
+                           Foreground="{DynamicResource Soon502.Brush.BrandYellow}" HorizontalAlignment="Center" Margin="0,0,0,28"
+                           TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+                           RenderOptions.ClearTypeHint="Enabled" SnapsToDevicePixels="True" UseLayoutRounding="True" />
 
                 <UniformGrid Columns="2" HorizontalAlignment="Center">
                     <Border Style="{DynamicResource Soon502.Style.InteractiveCard}" Width="220" Margin="8" Padding="22,20" Cursor="Hand"

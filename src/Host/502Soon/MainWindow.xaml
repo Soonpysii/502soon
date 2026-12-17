@@ -32,18 +32,20 @@
                 <Border x:Name="SidebarPane" Grid.Column="0" Background="{DynamicResource Soon502.Brush.Sidebar}"
                         BorderBrush="{DynamicResource Soon502.Brush.Border}" BorderThickness="0,0,1,0">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Height="42" Padding="10,0,12,0">
-                            <DockPanel VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
-                                <Button x:Name="BtnHideSidebar" DockPanel.Dock="Left" Width="32" Height="32" Padding="0"
+                        <Border DockPanel.Dock="Top" Height="42" Padding="10,0,10,0">
+                            <Grid VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button x:Name="BtnHideSidebar" HorizontalAlignment="Left" Width="32" Height="32" Padding="0"
                                         ToolTip="隐藏侧边栏" Style="{DynamicResource Soon502.Style.Button.Ghost}"
                                         Click="OnToggleSidebarClick">
                                     <kit:LucideIcon Icon="panel-left" Size="19"
                                                     IconBrush="{DynamicResource Soon502.Brush.TextSecondary}" />
                                 </Button>
-                                <Image Source="{DynamicResource Soon502.Image.BrandMark}"
-                                       Height="19" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
-                                       VerticalAlignment="Center" Margin="8,0,0,0" />
-                            </DockPanel>
+                                <Grid Width="32" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Image Source="{DynamicResource Soon502.Image.BrandMark}"
+                                           Height="19" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Grid>
                         </Border>
 
                         <Border DockPanel.Dock="Bottom" Padding="10,8">

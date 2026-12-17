@@ -139,34 +139,17 @@ namespace Soon502.Harness.Core.Packaging
             _http.DefaultRequestHeaders.UserAgent.ParseAdd("502Soon/1.0 (.NET4.8)");
 
             _config = _store.Load(StoreConfigKey, new PluginStoreConfig()) ?? new PluginStoreConfig();
-            var devLocalRegistry = FindDevLocalRegistry(appBaseDir);
             if (string.IsNullOrWhiteSpace(_config.RegistryUrl) ||
-                (devLocalRegistry != null && string.Equals(_config.RegistryUrl.Trim(), PluginStoreConfig.DefaultPlaceholderUrl, StringComparison.OrdinalIgnoreCase)))
+                _config.RegistryUrl.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
             {
-                _config.RegistryUrl = devLocalRegistry ?? PluginStoreConfig.DefaultPlaceholderUrl;
+                _config.RegistryUrl = PluginStoreConfig.DefaultPlaceholderUrl;
+                try { _store.Save(StoreConfigKey, _config); } catch { }
             }
 
             AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
             _runtime.RuntimeChanged += () => SafeRaisePluginsChanged();
 
             RunPendingCleanups();
-        }
-
-        private static string FindDevLocalRegistry(string appBaseDir)
-        {
-            try
-            {
-                var dir = new DirectoryInfo(appBaseDir);
-                for (int i = 0; i < 6 && dir != null; i++)
-                {
-                    var candidate = Path.Combine(dir.FullName, "website", "registry.json");
-                    if (File.Exists(candidate))
-                        return new Uri(candidate).AbsoluteUri;
-                    dir = dir.Parent;
-                }
-            }
-            catch { }
-            return null;
         }
 
         private void RunPendingCleanups()
