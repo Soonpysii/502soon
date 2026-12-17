@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.plc.siemens",
+  "name": "西门子",
+  "version": "1.0.0",
+  "contractApiVersion": "1.0",
+  "minHostVersion": "1.0.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "S7",
+  "description": "西门子 S7-200Smart / S7-300 / S7-400 / S7-1200 / S7-1500 上位机通讯插件（支持指定网卡与批量监控）",
+  "entryAssembly": "Soonpy.Plugin.Plc.Siemens.dll",
+  "entryType": "Soonpy.Plugin.Plc.Siemens.SiemensPlcPlugin",
+  "dependencies": ["soonpy.plugin.plc-core"]
+}

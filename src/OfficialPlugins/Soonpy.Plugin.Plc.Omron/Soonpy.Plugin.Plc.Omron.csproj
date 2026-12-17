@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Soonpy.Plugin.Plc.Omron</AssemblyName>
+    <RootNamespace>Soonpy.Plugin.Plc.Omron</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Soonpy.Harness.Abstractions\Soonpy.Harness.Abstractions.csproj"><Private>false</Private></ProjectReference>
+    <ProjectReference Include="..\Soonpy.Plugin.PlcCore\Soonpy.Plugin.PlcCore.csproj"><Private>false</Private></ProjectReference>
+    <ProjectReference Include="..\..\Core\Sy.Communication\Sy.Communication.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="manifest.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+    <None Update="icon*.png"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+  </ItemGroup>
+</Project>

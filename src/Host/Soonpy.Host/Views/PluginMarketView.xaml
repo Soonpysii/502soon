@@ -1,0 +1,143 @@
+<UserControl x:Class="Soonpy.Host.Views.PluginMarketView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid Margin="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{DynamicResource Soonpy.Style.Card}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="导入离线 .spkg" Style="{DynamicResource Soonpy.Style.Button.Secondary}" Margin="0,0,8,0" Click="OnImportSpkgClick" />
+                        <Button x:Name="BtnRefreshStore" Content="刷新官网目录" Style="{DynamicResource Soonpy.Style.Button.Primary}" Click="OnRefreshStoreClick" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="502速连 官方插件市场" FontSize="17" FontWeight="Bold"
+                                   Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" />
+                        <TextBlock Text="按需下载并热加载扩展插件 · 自动解析前置依赖 · 支持产线无网环境本地导入 .spkg"
+                                   FontSize="12" Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" Margin="0,3,0,0" />
+                    </StackPanel>
+                </DockPanel>
+
+                <DockPanel Grid.Row="1">
+                    <TextBlock DockPanel.Dock="Left" Text="插件源地址:" Style="{DynamicResource Soonpy.Style.FieldLabel}" />
+                    <Button DockPanel.Dock="Right" Content="应用并刷新" Style="{DynamicResource Soonpy.Style.Button.Secondary}" Margin="8,0,0,0" Click="OnSaveSourceClick" />
+                    <TextBox x:Name="TxtRegistryUrl" />
+                </DockPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="ProgressBanner" Grid.Row="1" Visibility="Collapsed"
+                Background="{DynamicResource Soonpy.Brush.AccentSubtle}"
+                BorderBrush="{DynamicResource Soonpy.Brush.Accent}" BorderThickness="1" CornerRadius="10"
+                Padding="14,9" Margin="0,0,0,12">
+            <DockPanel>
+                <ProgressBar x:Name="InstallBar" DockPanel.Dock="Right" Width="200" Height="8" Minimum="0" Maximum="100" VerticalAlignment="Center" />
+                <TextBlock x:Name="TxtProgress" Foreground="{DynamicResource Soonpy.Brush.Accent}" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Row="2">
+            <TabItem Header="探索官方插件">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <ComboBox x:Name="CmbCategory" DockPanel.Dock="Left" Width="155" Margin="0,0,10,0" SelectionChanged="OnStoreFilterChanged">
+                            <ComboBoxItem Content="全部分类" Tag="all" IsSelected="True" />
+                            <ComboBoxItem Content="网络与设备检索" Tag="network" />
+                            <ComboBoxItem Content="Modbus 协议" Tag="modbus" />
+                            <ComboBoxItem Content="PLC 品牌上位机" Tag="plc" />
+                        </ComboBox>
+                        <TextBox x:Name="TxtSearch" Width="260" HorizontalAlignment="Left" TextChanged="OnStoreFilterChanged" />
+                        <TextBlock x:Name="TxtStoreStatus" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="12"
+                                   Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                    </DockPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="StoreCards">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="320" Margin="0,2,14,14" Style="{DynamicResource Soonpy.Style.InteractiveCard}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                                                <Border DockPanel.Dock="Right" CornerRadius="6" Padding="7,2"
+                                                        Background="{DynamicResource Soonpy.Brush.AccentSubtle}">
+                                                    <TextBlock Text="{Binding VersionText}" FontFamily="{DynamicResource Soonpy.Font.Mono}" FontSize="11"
+                                                               FontWeight="Medium" Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                                </Border>
+                                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                            <StackPanel Grid.Row="1" Margin="0,0,0,14">
+                                                <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" MinHeight="38" FontSize="12.5" LineHeight="19"
+                                                           Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                                <TextBlock Text="{Binding DependencyHint}" FontSize="11" Margin="0,6,0,0"
+                                                           Foreground="{DynamicResource Soonpy.Brush.TextMuted}" />
+                                            </StackPanel>
+                                            <DockPanel Grid.Row="2">
+                                                <TextBlock Text="{Binding SizeText}" FontFamily="{DynamicResource Soonpy.Font.Mono}" FontSize="11.5"
+                                                           Foreground="{DynamicResource Soonpy.Brush.TextMuted}" VerticalAlignment="Center" />
+                                                <Button DockPanel.Dock="Right" Content="{Binding ActionText}" IsEnabled="{Binding CanInstall}"
+                                                        Tag="{Binding Id}" Style="{DynamicResource Soonpy.Style.Button.Primary}"
+                                                        Padding="14,6" Click="OnInstallPluginClick" />
+                                            </DockPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="已安装与运行态管理">
+                <DataGrid x:Name="InstalledGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="插件名称" Binding="{Binding Metadata.Name}" Width="210" />
+                        <DataGridTextColumn Header="插件 ID" Binding="{Binding Metadata.Id}" Width="205" />
+                        <DataGridTextColumn Header="版本" Binding="{Binding Metadata.Version}" Width="75" />
+                        <DataGridTextColumn Header="ABI" Binding="{Binding Metadata.ContractApiVersion}" Width="55" />
+                        <DataGridTextColumn Header="运行态" Binding="{Binding State}" Width="115" />
+                        <DataGridTextColumn Header="托管资源" Binding="{Binding ActiveEffectCount}" Width="85" />
+                        <DataGridTextColumn Header="备注/异常" Binding="{Binding LastError}" Width="*" />
+                        <DataGridTemplateColumn Header="操作" Width="155">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="启/停" Tag="{Binding Metadata.Id}" Margin="0,0,6,0" Padding="10,3"
+                                                Style="{DynamicResource Soonpy.Style.Button.Secondary}" Click="OnToggleInstalledClick" />
+                                        <Button Content="卸载" Tag="{Binding Metadata.Id}" Padding="10,3"
+                                                Style="{DynamicResource Soonpy.Style.Button.Danger}" Click="OnUninstallInstalledClick" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

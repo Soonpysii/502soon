@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.airdrop",
+  "name": "隔空快传",
+  "version": "1.0.0",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "network",
+  "author": "502Soon",
+  "iconGlyph": "radar",
+  "description": "局域网自动发现与鸿蒙圆球拖拽快传，支持大文件多通道并发条带直写、海量小文件连续帧流与剪贴板秒投",
+  "entryAssembly": "Soonpy.Plugin.AirDrop.dll",
+  "entryType": "Soonpy.Plugin.AirDrop.AirDropPlugin",
+  "dependencies": []
+}

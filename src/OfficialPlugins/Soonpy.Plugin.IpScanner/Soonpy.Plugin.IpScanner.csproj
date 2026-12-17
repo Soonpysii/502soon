@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Soonpy.Plugin.IpScanner</AssemblyName>
+    <RootNamespace>Soonpy.Plugin.IpScanner</RootNamespace>
+    <Version>1.0.3</Version>
+    <FileVersion>1.0.3.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Soonpy.Harness.Abstractions\Soonpy.Harness.Abstractions.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Soonpy.Harness.Core\Soonpy.Harness.Core.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Soonpy.UI.Kit\Soonpy.UI.Kit.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\oui.dat.gz" LogicalName="Soonpy.Plugin.IpScanner.Data.oui.dat.gz" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="manifest.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

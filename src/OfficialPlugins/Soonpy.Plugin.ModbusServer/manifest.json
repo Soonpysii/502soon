@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.modbus-server",
+  "name": "Modbus 从站",
+  "version": "1.0.2",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "modbus",
+  "author": "502Soon",
+  "iconGlyph": "server",
+  "description": "Modbus TCP / RTU-Over-TCP / 串口从站仿真服务器，支持四区寄存器实时读写监控、模拟波形与报文抓包",
+  "entryAssembly": "Soonpy.Plugin.ModbusServer.dll",
+  "entryType": "Soonpy.Plugin.ModbusServer.ModbusServerPlugin",
+  "dependencies": []
+}

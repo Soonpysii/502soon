@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.plc.omron",
+  "name": "欧姆龙",
+  "version": "1.0.0",
+  "contractApiVersion": "1.0",
+  "minHostVersion": "1.0.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "OM",
+  "description": "欧姆龙 CJ/CS/CP/NJ/NX 系列 FINS TCP、FINS UDP 与 EtherNet/IP CIP 上位机通讯插件",
+  "entryAssembly": "Soonpy.Plugin.Plc.Omron.dll",
+  "entryType": "Soonpy.Plugin.Plc.Omron.OmronPlcPlugin",
+  "dependencies": ["soonpy.plugin.plc-core"]
+}

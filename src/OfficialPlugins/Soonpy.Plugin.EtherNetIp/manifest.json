@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.eip-scanner",
+  "name": "EtherNet/IP 器件检索",
+  "version": "1.0.5",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "network",
+  "author": "502Soon",
+  "iconGlyph": "network",
+  "description": "ODVA EtherNet/IP (UDP 44818 ListIdentity) 广播与范围扫描，支持 CIP 0xF5 在线读取与设定器件 IP/掩码/网关",
+  "entryAssembly": "Soonpy.Plugin.EtherNetIp.dll",
+  "entryType": "Soonpy.Plugin.EtherNetIp.EtherNetIpPlugin",
+  "dependencies": []
+}

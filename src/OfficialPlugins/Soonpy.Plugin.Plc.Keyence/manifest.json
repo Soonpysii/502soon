@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.plc.keyence",
+  "name": "基恩士",
+  "version": "1.0.0",
+  "contractApiVersion": "1.0",
+  "minHostVersion": "1.0.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "KV",
+  "description": "基恩士 KV 系列 MC Binary / MC ASCII 与上位链路通讯插件",
+  "entryAssembly": "Soonpy.Plugin.Plc.Keyence.dll",
+  "entryType": "Soonpy.Plugin.Plc.Keyence.KeyencePlcPlugin",
+  "dependencies": ["soonpy.plugin.plc-core"]
+}

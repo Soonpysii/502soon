@@ -1,0 +1,69 @@
+<UserControl x:Class="Soonpy.Host.Workbench.MdiChildFrame"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kit="clr-namespace:Soonpy.UI.Kit;assembly=Soonpy.UI.Kit"
+             UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid>
+        <Border CornerRadius="12" Background="{DynamicResource Soonpy.Brush.Input}"
+                Effect="{DynamicResource Soonpy.Effect.WindowBackdropShadow}" IsHitTestVisible="False" />
+
+        <Border x:Name="FrameBorder"
+                Background="{DynamicResource Soonpy.Brush.Surface}"
+                BorderBrush="{DynamicResource Soonpy.Brush.BorderStrong}"
+                BorderThickness="1"
+                CornerRadius="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border x:Name="TitleBar" Grid.Row="0"
+                        Background="{Binding TitleBarBackgroundBrush}"
+                        BorderBrush="{DynamicResource Soonpy.Brush.Border}"
+                        BorderThickness="0,0,0,1"
+                        CornerRadius="11,11,0,0"
+                        Padding="12,0,8,0"
+                        MouseLeftButtonDown="OnTitleBarMouseDown"
+                        MouseMove="OnTitleBarMouseMove"
+                        MouseLeftButtonUp="OnTitleBarMouseUp">
+                    <DockPanel LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button ToolTip="最小化" Width="30" Height="26" Padding="0" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Click="OnMinimizeClick">
+                                <kit:LucideIcon Icon="win-min" Size="11.5" StrokeWeight="1.95" IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                            </Button>
+                            <Button x:Name="BtnMax" ToolTip="最大化 / 还原" Width="30" Height="26" Padding="0" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Click="OnMaximizeClick">
+                                <kit:LucideIcon x:Name="IconMax" Icon="win-max" Size="11.5" StrokeWeight="1.95" IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                            </Button>
+                            <Button ToolTip="关闭窗口" Width="30" Height="26" Padding="0" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Click="OnCloseClick">
+                                <kit:LucideIcon Icon="win-close" Size="11.5" StrokeWeight="1.95" IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="4" Height="15" CornerRadius="2" Background="{Binding TitleAccentBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <kit:PulseStatusDot Status="{Binding Status}" ToolTip="{Binding StatusTooltip}" Margin="0,0,6,0" />
+                            <TextBlock x:Name="TxtTitle" Text="{Binding HeaderDisplay}"
+                                       FontFamily="{DynamicResource Soonpy.Font.UI}" FontSize="{DynamicResource Soonpy.FontSize.Base}" FontWeight="Medium"
+                                       Foreground="{DynamicResource Soonpy.Brush.TextPrimary}"
+                                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <TextBox x:Name="EdtTitle" Visibility="Collapsed" MinWidth="130" Height="26" Padding="6,2"
+                                     KeyDown="OnRenameKeyDown" LostFocus="OnRenameLostFocus" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <ContentPresenter x:Name="ViewHost" Grid.Row="1" Margin="8" />
+            </Grid>
+        </Border>
+
+        <Thumb HorizontalAlignment="Left" Width="6" Cursor="SizeWE" Opacity="0" DragDelta="OnResizeLeft" />
+        <Thumb HorizontalAlignment="Right" Width="6" Cursor="SizeWE" Opacity="0" DragDelta="OnResizeRight" />
+        <Thumb VerticalAlignment="Top" Height="6" Cursor="SizeNS" Opacity="0" DragDelta="OnResizeTop" />
+        <Thumb VerticalAlignment="Bottom" Height="6" Cursor="SizeNS" Opacity="0" DragDelta="OnResizeBottom" />
+        <Thumb HorizontalAlignment="Left" VerticalAlignment="Top" Width="12" Height="12" Cursor="SizeNWSE" Opacity="0" DragDelta="OnResizeTopLeft" />
+        <Thumb HorizontalAlignment="Right" VerticalAlignment="Top" Width="12" Height="12" Cursor="SizeNESW" Opacity="0" DragDelta="OnResizeTopRight" />
+        <Thumb HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="12" Height="12" Cursor="SizeNESW" Opacity="0" DragDelta="OnResizeBottomLeft" />
+        <Thumb HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="12" Height="12" Cursor="SizeNWSE" Opacity="0" DragDelta="OnResizeBottomRight" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,14 @@
+﻿{
+  "id": "soonpy.plugin.plc-core",
+  "name": "PLC 核心引擎",
+  "version": "1.0.5",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "plc",
+  "author": "502Soon",
+  "iconGlyph": "cpu",
+  "description": "所有 PLC 品牌插件共享的底层协议核心（封装 Sy.Communication 1.0 与统一抗波动调试面板框架）",
+  "entryAssembly": "Soonpy.Plugin.PlcCore.dll",
+  "entryType": "Soonpy.Plugin.PlcCore.PlcCorePlugin",
+  "dependencies": []
+}

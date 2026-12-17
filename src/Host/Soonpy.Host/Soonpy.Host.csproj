@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Soonpy.Host</AssemblyName>
+    <RootNamespace>Soonpy.Host</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Soonpy.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Soonpy.ico" />
+    <Resource Include="Assets\SoonpyIcon.png" />
+    <Resource Include="Assets\SoonpyMarkLight.png" />
+    <Resource Include="Assets\SoonpyMarkDark.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Soonpy.Harness.Abstractions\Soonpy.Harness.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Core\Soonpy.Harness.Core\Soonpy.Harness.Core.csproj" />
+    <ProjectReference Include="..\..\Core\Soonpy.UI.Kit\Soonpy.UI.Kit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

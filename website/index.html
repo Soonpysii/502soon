@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>502速连 502Soon · 工业通讯工具箱</title>
+  <link rel="icon" type="image/png" href="./assets/soonpy-icon.png" />
+  <link rel="shortcut icon" href="./assets/favicon.ico" />
+  <style>
+    :root {
+      --bg: #f2f1ee;
+      --glass: rgba(255, 255, 255, 0.86);
+      --glass-strong: #ffffff;
+      --rim: rgba(255, 255, 255, 0.95);
+      --border: #e4e2dc;
+      --orange: #d96b27;
+      --text: #1d1c19;
+      --muted: #615e57;
+      --shadow: 0 8px 24px rgba(29, 28, 25, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #141514;
+      --glass: rgba(34, 36, 33, 0.90);
+      --glass-strong: #292b28;
+      --rim: rgba(255, 255, 255, 0.08);
+      --border: #2e312d;
+      --orange: #38b275;
+      --text: #ecedeb;
+      --muted: #9fa39d;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Microsoft YaHei UI", sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(255,255,255,0.6), transparent 55%), var(--bg);
+      color: var(--text); min-height: 100vh; transition: background .25s, color .25s;
+    }
+    [data-theme="dark"] body {
+      background: radial-gradient(circle at 20% 0%, rgba(255,255,255,0.05), transparent 55%), var(--bg);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 40px 22px 72px; }
+    .glass {
+      background: var(--glass); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--rim), var(--shadow);
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;
+      padding: 24px 28px; border-radius: 22px; margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .slogan { color: var(--text); font-size: 13.5px; margin-top: 5px; font-weight: 500; }
+    .brand-en { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 8px; letter-spacing: 0.01em; }
+    .tech-meta { color: var(--muted); font-size: 12px; margin-top: 3px; opacity: 0.85; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer;
+      color: var(--text); background: var(--glass-strong); border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--rim), 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s;
+    }
+    .btn:hover { transform: scale(1.035); }
+    .btn:active { transform: scale(0.96); }
+    .registry-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      padding: 13px 20px; border-radius: 16px; margin-bottom: 22px; font-size: 13px; color: var(--muted);
+    }
+    code {
+      font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; color: var(--text);
+      background: rgba(128,128,128,0.10); padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+    .tabs {
+      display: inline-flex; padding: 4px; border-radius: 999px; gap: 2px;
+    }
+    .tab {
+      padding: 7px 16px; border-radius: 999px; background: transparent; border: 1px solid transparent;
+      color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 500; transition: all .2s;
+    }
+    .tab.active {
+      background: var(--glass-strong); color: var(--text); border-color: var(--orange);
+      box-shadow: inset 0 1px 0 var(--rim), 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .search {
+      margin-left: auto; padding: 9px 16px; border-radius: 999px; width: 250px;
+      background: var(--glass); border: 1px solid var(--border); color: var(--text); font-size: 13px; outline: none;
+    }
+    .search:focus { border-color: var(--orange); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--orange); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title { font-size: 15px; font-weight: 600; }
+    .badge {
+      font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; padding: 3px 10px;
+      border-radius: 999px; background: rgba(128,128,128,0.10); color: var(--muted); white-space: nowrap;
+    }
+    .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .meta { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; color: var(--muted); opacity: 0.8; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="glass">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="./assets/soonpy-icon.png" alt="502Soon" width="44" height="44" style="border-radius:10px;display:block;" />
+        <div>
+          <h1>502速连<span class="brand-en">502Soon</span></h1>
+          <div class="slogan">工业通讯的工具箱，很小，很全，都能用上！</div>
+          <div class="tech-meta">.NET 4.8 免装运行库 · 插件化架构 · ABI v1.1 长期兼容</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a id="hostDownloadBtn" class="btn" href="#">下载纯净版主程序</a>
+        <button class="btn" onclick="copyRegistryUrl()">复制插件源</button>
+        <button class="btn" onclick="toggleTheme()">浅色 / 深色</button>
+      </div>
+    </header>
+
+    <div class="registry-bar glass">
+      <div>客户端「插件市场」源地址：<code id="registryUrlText"></code></div>
+      <div id="updatedAtText"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs glass">
+        <button class="tab active" onclick="setCat('all', this)">全部</button>
+        <button class="tab" onclick="setCat('network', this)">网络检索</button>
+        <button class="tab" onclick="setCat('modbus', this)">Modbus</button>
+        <button class="tab" onclick="setCat('plc', this)">PLC</button>
+      </div>
+      <input id="searchInput" class="search" placeholder="搜索插件..." oninput="render()" />
+    </div>
+
+    <div id="pluginGrid" class="grid"></div>
+  </div>
+  <div id="toast" class="toast glass">已复制插件源地址</div>
+
+  <script>
+    let allPlugins = [];
+    let activeCat = 'all';
+    const registryFullUrl = new URL('registry.json', window.location.href).href;
+    document.getElementById('registryUrlText').textContent = registryFullUrl;
+
+    function toggleTheme() {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('registry.json?t=' + Date.now());
+        const data = await res.json();
+        allPlugins = data.plugins || [];
+        if (data.hostDownloadUrl) {
+          const btn = document.getElementById('hostDownloadBtn');
+          btn.href = data.hostDownloadUrl;
+          btn.textContent = `下载主程序 v${data.hostLatestVersion || '1.0.0'}`;
+        }
+        document.getElementById('updatedAtText').textContent = `${allPlugins.length} 个插件 · ${data.updatedAt || '-'}`;
+        render();
+      } catch (err) {
+        document.getElementById('pluginGrid').innerHTML =
+          `<div class="card glass"><div class="card-title">通过 HTTP 访问以浏览目录</div><div class="desc">在 website/ 目录执行 <code>python -m http.server 8080</code> 后访问即可。</div></div>`;
+      }
+    }
+
+    function setCat(cat, el) {
+      activeCat = cat;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = allPlugins.filter(p => {
+        if (activeCat !== 'all' && p.category !== activeCat) return false;
+        if (q && !(p.name || '').toLowerCase().includes(q) && !(p.summary || '').toLowerCase().includes(q) && !(p.id || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('pluginGrid').innerHTML = filtered.map(p => {
+        const deps = (p.dependencies && p.dependencies.length) ? `依赖: ${p.dependencies.join(', ')}` : '独立插件';
+        const kb = p.sizeBytes ? `${(p.sizeBytes / 1024).toFixed(1)} KB` : '';
+        return `
+          <div class="card glass">
+            <div>
+              <div class="card-top">
+                <div class="card-title">${p.name}</div>
+                <span class="badge">v${p.version}</span>
+              </div>
+              <div class="desc" style="margin-top:8px;">${p.summary || ''}</div>
+              <div class="meta" style="margin-top:10px;">${p.id} · ${deps}</div>
+            </div>
+            <div class="card-footer">
+              <span class="meta">${kb}</span>
+              <a class="btn" href="${p.downloadUrl}" download>下载 .spkg</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function copyRegistryUrl() {
+      navigator.clipboard?.writeText(registryFullUrl);
+      const t = document.getElementById('toast');
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    init();
+  </script>
+</body>
+</html>

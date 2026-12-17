@@ -1,0 +1,275 @@
+<Window x:Class="Soonpy.Host.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wb="clr-namespace:Soonpy.Host.Workbench"
+        xmlns:kit="clr-namespace:Soonpy.UI.Kit;assembly=Soonpy.UI.Kit"
+        Title="502速连"
+        Icon="pack://application:,,,/Soonpy.Host;component/Assets/Soonpy.ico"
+        Width="1360" Height="840" MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="False" ResizeMode="CanResize"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="{DynamicResource Soonpy.Font.UI}"
+        FontSize="{DynamicResource Soonpy.FontSize.Base}"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Grayscale"
+        RenderOptions.ClearTypeHint="Enabled"
+        Background="{DynamicResource Soonpy.Brush.Canvas}"
+        Foreground="{DynamicResource Soonpy.Brush.TextPrimary}"
+        PreviewKeyDown="OnWindowPreviewKeyDown">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="42" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{DynamicResource Soonpy.Brush.Border}" BorderThickness="1">
+        <Grid>
+            <Grid x:Name="MainWorkbenchLayer">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="SidebarColumn" Width="256" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="SidebarPane" Grid.Column="0" Background="{DynamicResource Soonpy.Brush.Sidebar}"
+                        BorderBrush="{DynamicResource Soonpy.Brush.Border}" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Height="42" Padding="10,0,12,0">
+                            <DockPanel VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button x:Name="BtnHideSidebar" DockPanel.Dock="Left" Width="32" Height="32" Padding="0"
+                                        ToolTip="隐藏侧边栏" Style="{DynamicResource Soonpy.Style.Button.Ghost}"
+                                        Click="OnToggleSidebarClick">
+                                    <kit:LucideIcon Icon="panel-left" Size="19"
+                                                    IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                </Button>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                    <Image Source="{DynamicResource Soonpy.Image.BrandMark}"
+                                           Height="19" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                                           VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBlock Text="502速连" FontSize="{DynamicResource Soonpy.FontSize.Lg}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Border DockPanel.Dock="Bottom" Padding="10,8">
+                            <DockPanel LastChildFill="False">
+                                <Button x:Name="BtnSidebarNetCenter" DockPanel.Dock="Left" Width="34" Height="32" Padding="0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                        Style="{DynamicResource Soonpy.Style.Button.Ghost}"
+                                        ToolTip="网络和共享中心"
+                                        ToolTipService.InitialShowDelay="140" ToolTipService.Placement="Top"
+                                        Click="OnOpenNetworkCenterClick">
+                                    <Button.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="网络和共享中心" Click="OnOpenNetworkCenterClick" />
+                                            <MenuItem Header="更改适配器设置 (ncpa.cpl)" Click="OnOpenNetworkAdaptersClick" />
+                                        </ContextMenu>
+                                    </Button.ContextMenu>
+                                    <kit:LucideIcon Icon="globe" Size="18.5"
+                                                    IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                </Button>
+
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnSidebarHelp" Width="34" Height="32" Padding="0" Margin="0,0,2,0"
+                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                            Style="{DynamicResource Soonpy.Style.Button.Ghost}"
+                                            ToolTip="帮助与支持"
+                                            ToolTipService.InitialShowDelay="140" ToolTipService.Placement="Top"
+                                            Click="OnOpenHelpClick">
+                                        <kit:LucideIcon Icon="circle-question-mark" Size="18.5"
+                                                        IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                    </Button>
+
+                                    <Button x:Name="BtnSidebarSettings" Width="34" Height="32" Padding="0"
+                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                            Style="{DynamicResource Soonpy.Style.Button.Ghost}"
+                                            ToolTip="设置"
+                                            ToolTipService.InitialShowDelay="140" ToolTipService.Placement="Top"
+                                            Click="OnOpenSettingsClick">
+                                        <kit:LucideIcon Icon="settings" Size="18.5"
+                                                        IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                    </Button>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" Padding="10,4,10,10">
+                            <StackPanel x:Name="SidebarPluginsPanel" />
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="42" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{DynamicResource Soonpy.Brush.Chrome}"
+                            BorderBrush="{DynamicResource Soonpy.Brush.Border}" BorderThickness="0,0,0,1" Padding="12,0,136,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel x:Name="CollapsedBrandBar" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
+                                        Visibility="Collapsed" WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button x:Name="BtnShowSidebar" Width="32" Height="32" Padding="0"
+                                        ToolTip="展开侧边栏" Style="{DynamicResource Soonpy.Style.Button.Ghost}"
+                                        Click="OnToggleSidebarClick">
+                                    <kit:LucideIcon Icon="panel-left" Size="19"
+                                                    IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                                </Button>
+                                <Image Source="{DynamicResource Soonpy.Image.BrandMark}"
+                                       Height="19" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                                       VerticalAlignment="Center" Margin="8,0,7,0" />
+                                <TextBlock Text="502速连" FontSize="{DynamicResource Soonpy.FontSize.Lg}" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Border Background="{DynamicResource Soonpy.Brush.SurfaceElevated}"
+                                        BorderThickness="0"
+                                        CornerRadius="15" Padding="3" SnapsToDevicePixels="True">
+                                    <Grid Width="172" Height="24" ClipToBounds="True">
+                                        <Border x:Name="ModeSliderThumb" Width="84" Height="24" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                Margin="0" CornerRadius="12"
+                                                Background="{DynamicResource Soonpy.Brush.GlassLens}"
+                                                BorderThickness="0">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform x:Name="ModeSliderShift" X="0" />
+                                            </Border.RenderTransform>
+                                        </Border>
+                                        <UniformGrid Columns="2">
+                                            <Button x:Name="BtnModeTabs" Content="分页" FocusVisualStyle="{x:Null}"
+                                                    Background="Transparent" BorderThickness="0"
+                                                    Cursor="Hand" FontSize="13" FontWeight="Normal"
+                                                    Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" Click="OnSwitchToTabs">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button x:Name="BtnModeMdi" Content="多窗口" FocusVisualStyle="{x:Null}"
+                                                    Background="Transparent" BorderThickness="0"
+                                                    Cursor="Hand" FontSize="13" FontWeight="Normal"
+                                                    Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" Click="OnSwitchToMdi">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </UniformGrid>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="MdiArrangeToolbar" Margin="10,0,0,0" Visibility="Collapsed" Opacity="0"
+                                        Background="{DynamicResource Soonpy.Brush.SurfaceElevated}"
+                                        BorderThickness="0"
+                                        CornerRadius="15" Padding="2">
+                                    <Button x:Name="BtnAutoArrange" ToolTip="自动阶梯宫格：1窗最优 → 4宫格 → 6宫格 → 最多9宫格"
+                                            Style="{DynamicResource Soonpy.Style.Button.Ghost}" Padding="10,3" Click="OnTileGrid">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <kit:LucideIcon Icon="layout-grid" Size="16" Margin="0,0,6,0"
+                                                            IconBrush="{DynamicResource Soonpy.Brush.BrandOrange}" />
+                                            <TextBlock x:Name="TxtAutoArrange" Text="自动排列" FontSize="13" FontWeight="Normal" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <wb:DualModeWorkspaceControl x:Name="Workspace" />
+
+                        <Grid x:Name="FloatingToast" Visibility="Collapsed"
+                              HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,16,0" MaxWidth="380">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="ToastShift" X="24" />
+                            </Grid.RenderTransform>
+                            <Border CornerRadius="10" Background="{DynamicResource Soonpy.Brush.Input}"
+                                    Effect="{DynamicResource Soonpy.Effect.WindowBackdropShadow}" IsHitTestVisible="False" />
+                            <Border Padding="14,10" CornerRadius="10"
+                                    Background="{DynamicResource Soonpy.Brush.Input}"
+                                    BorderBrush="{DynamicResource Soonpy.Brush.BrandOrangeBorder}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <kit:PulseStatusDot x:Name="ToastDot" Status="Connected" Margin="0,0,10,0" />
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtToastTitle" FontSize="{DynamicResource Soonpy.FontSize.Base}" FontWeight="Medium" Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" />
+                                        <TextBlock x:Name="TxtToastBody" FontSize="{DynamicResource Soonpy.FontSize.Sm}" TextWrapping="Wrap" Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <Border x:Name="DiagnosticsDrawer" Grid.Row="2" Height="0" ClipToBounds="True"
+                            Background="{DynamicResource Soonpy.Brush.Chrome}"
+                            BorderBrush="{DynamicResource Soonpy.Brush.Border}" BorderThickness="0,1,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="34" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="14,0">
+                                <Button x:Name="BtnDiagCollapse" DockPanel.Dock="Right" Content="收起" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Padding="8,2" Click="OnToggleDiagnosticsClick" />
+                                <TextBlock x:Name="TxtDiagTitle" Text="系统诊断与硬件事件流" FontSize="{DynamicResource Soonpy.FontSize.Base}" FontWeight="Medium"
+                                           Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <ListBox x:Name="DiagnosticsList" Grid.Row="1" Margin="12,0,12,8"
+                                     Background="{DynamicResource Soonpy.Brush.Input}" BorderBrush="{DynamicResource Soonpy.Brush.Border}"
+                                     FontFamily="{DynamicResource Soonpy.Font.Mono}" FontSize="{DynamicResource Soonpy.FontSize.Mono}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="2,2">
+                                            <TextBlock Text="{Binding TimeText}" Foreground="{DynamicResource Soonpy.Brush.TextMuted}" Margin="0,0,8,0" />
+                                            <TextBlock Text="{Binding LevelTag}" Foreground="{Binding LevelBrush}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                            <TextBlock Text="{Binding Source}" Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" Margin="0,0,8,0" />
+                                            <TextBlock Text="{Binding Message}" Foreground="{DynamicResource Soonpy.Brush.TextPrimary}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="3" Background="{DynamicResource Soonpy.Brush.Chrome}"
+                            BorderBrush="{DynamicResource Soonpy.Brush.Border}" BorderThickness="0,1,0,0" Padding="14,0">
+                        <DockPanel>
+                            <TextBlock x:Name="TxtMemStatus" DockPanel.Dock="Right" FontFamily="{DynamicResource Soonpy.Font.UI}" FontSize="{DynamicResource Soonpy.FontSize.Xs}"
+                                       Foreground="{DynamicResource Soonpy.Brush.TextMuted}" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <kit:PulseStatusDot x:Name="StatusFooterDot" Status="Idle" Margin="0,0,6,0" />
+                                <TextBlock x:Name="TxtStatusSummary" FontSize="{DynamicResource Soonpy.FontSize.Xs}" FontWeight="Normal" Foreground="{DynamicResource Soonpy.Brush.TextSecondary}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="FullScreenOverlayLayer" Visibility="Collapsed" Panel.ZIndex="1000"
+                  Background="{DynamicResource Soonpy.Brush.Canvas}">
+                <ContentControl x:Name="FullScreenOverlayContent" Focusable="False" />
+            </Grid>
+
+            <StackPanel Panel.ZIndex="1100" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Height="42" Margin="0" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Width="44" Height="42" Padding="0" VerticalAlignment="Center" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Click="OnWinMinClick">
+                    <kit:LucideIcon Icon="win-min" Size="13" StrokeWeight="1.95" IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                </Button>
+                <Button x:Name="BtnWinMax" Width="44" Height="42" Padding="0" VerticalAlignment="Center" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Click="OnWinMaxClick">
+                    <kit:LucideIcon x:Name="IconWinMax" Icon="win-max" Size="13" StrokeWeight="1.95" IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                </Button>
+                <Button Width="44" Height="42" Padding="0" VerticalAlignment="Center" Style="{DynamicResource Soonpy.Style.Button.Ghost}" Click="OnWinCloseClick">
+                    <kit:LucideIcon Icon="win-close" Size="13" StrokeWeight="1.95" IconBrush="{DynamicResource Soonpy.Brush.TextSecondary}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
