@@ -115,7 +115,7 @@
 - **安装版（推荐）**：[502Soon-Setup-1.3.1.exe](https://soonpysii.com/downloads/502Soon-Setup-1.3.1.exe)（约 1.38 MB，自动创建快捷方式并写入卸载信息，支持覆盖升级并保留配置）
 - **绿色便携版**：[502Soon-1.3.1-win-net48.zip](https://soonpysii.com/downloads/502Soon-1.3.1-win-net48.zip)（约 1.32 MB，解压即用）
 - 最新版固定链接：安装版 [502Soon-Setup-latest.exe](https://soonpysii.com/downloads/502Soon-Setup-latest.exe) ｜ 便携版 [502Soon-latest-win-net48.zip](https://soonpysii.com/downloads/502Soon-latest-win-net48.zip)
-- GitHub Release：[v1.3.0](https://github.com/Soonpysii/502soon/releases/tag/v1.3.1)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-131.txt` 均已附带）
+- GitHub Release：[v1.3.1](https://github.com/Soonpysii/502soon/releases/tag/v1.3.1)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-131.txt` 均已附带）
 
 ### 运行要求
 
