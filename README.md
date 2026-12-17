@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://soonpysii.com/"><img src="https://img.shields.io/badge/Website-soonpysii.com-F5B400?style=flat-square" alt="Website" /></a>
-  <a href="https://github.com/Soonpysii/502soon/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Version-v1.3.0-38B275?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Soonpysii/502soon/releases/tag/v1.3.1"><img src="https://img.shields.io/badge/Version-v1.3.1-38B275?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D6?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?style=flat-square" alt=".NET Framework 4.8" />
   <img src="https://img.shields.io/badge/Plugin%20ABI-v1.1-38BDF8?style=flat-square" alt="ABI v1.1" />
@@ -112,10 +112,10 @@
 
 ### 下载
 
-- **安装版（推荐）**：[502Soon-Setup-1.3.0.exe](https://soonpysii.com/downloads/502Soon-Setup-1.3.0.exe)（约 1.38 MB，自动创建快捷方式并写入卸载信息，支持覆盖升级并保留配置）
-- **绿色便携版**：[502Soon-1.3.0-win-net48.zip](https://soonpysii.com/downloads/502Soon-1.3.0-win-net48.zip)（约 1.32 MB，解压即用）
+- **安装版（推荐）**：[502Soon-Setup-1.3.1.exe](https://soonpysii.com/downloads/502Soon-Setup-1.3.1.exe)（约 1.38 MB，自动创建快捷方式并写入卸载信息，支持覆盖升级并保留配置）
+- **绿色便携版**：[502Soon-1.3.1-win-net48.zip](https://soonpysii.com/downloads/502Soon-1.3.1-win-net48.zip)（约 1.32 MB，解压即用）
 - 最新版固定链接：安装版 [502Soon-Setup-latest.exe](https://soonpysii.com/downloads/502Soon-Setup-latest.exe) ｜ 便携版 [502Soon-latest-win-net48.zip](https://soonpysii.com/downloads/502Soon-latest-win-net48.zip)
-- GitHub Release：[v1.3.0](https://github.com/Soonpysii/502soon/releases/tag/v1.3.0)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-130.txt` 均已附带）
+- GitHub Release：[v1.3.0](https://github.com/Soonpysii/502soon/releases/tag/v1.3.1)（安装版、便携版、16 个插件 `.spkg` 与 `SHA256SUMS-131.txt` 均已附带）
 
 ### 运行要求
 
@@ -125,17 +125,17 @@
 
 ### 三步开始调试
 
-1. 下载安装版 `502Soon-Setup-1.3.0.exe` 并按向导安装；或下载便携版 `502Soon-1.3.0-win-net48.zip` 解压后直接运行 `502Soon.exe`。
+1. 下载安装版 `502Soon-Setup-1.3.1.exe` 并按向导安装；或下载便携版 `502Soon-1.3.1-win-net48.zip` 解压后直接运行 `502Soon.exe`。
 2. 首次启动即自带 **串口调试、网口调试、隔空快传、网络检索** 4 个内置工具，点击左侧工具行右侧 `+` 打开对应视图；顶部切换分页 / 多窗口模式。
 3. 进入 **设置 → 工具管理**，确认工具源为 `https://soonpysii.com/registry.json` 并点击「同步」，在「在线商店」安装或升级插件；无网环境可下载 `.spkg` 后使用「导入 .spkg」离线安装。
 
-### v1.3.0 更新亮点
+### v1.3.1 更新亮点
 
-- 新增 `502Soon-Setup-1.3.0.exe` 安装版：创建快捷方式、注册卸载信息，覆盖升级保留配置
-- 默认自带 **4 个内置工具**：串口调试、网口调试、隔空快传、网络检索
-- 内置工具不可卸载，但可在工具管理 / 在线商店中升级到新版本
-- 隔空快传连接视觉升级：渐变光桥、流动数据脉冲与链路信息胶囊，替代原来的虚线
-- 绿色便携版同步内置 4 个工具；GitHub Release 同时提供安装版与便携版
+- 隔空快传连接由虚线升级为渐变光桥：双向流动数据脉冲、柔光晕与链路信息胶囊
+- 链路信息胶囊显示 Wi-Fi / 有线、速率、传输速度与进度；拖拽悬停提示「松开发送」
+- 修复同机设备互相发现时重复显示「本机回环」的问题
+- 安装版与便携版同步包含 4 个默认内置工具：串口调试 / 网口调试 / 隔空快传 / 网络检索
+- 安装版支持创建快捷方式、注册卸载信息，覆盖升级保留配置；GitHub Release 同时提供安装版与便携版
 
 ## 插件与 ABI
 
@@ -219,10 +219,10 @@ dotnet test tests/502Soon.Harness.Tests/502Soon.Harness.Tests.csproj -c Release
 powershell -ExecutionPolicy Bypass -File scripts/pack-plugin-packages.ps1 -Plugin AirDrop
 
 # 构建主程序 + 便携版 + 安装版，并更新 website/releases、registry.json
-powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration Release -HostVersion 1.3.0
+powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration Release -HostVersion 1.3.1
 ```
 
-构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`；安装版输出至 `website/releases/502Soon-Setup-1.3.0.exe`。
+构建产物位于 `dist/502SoonToolbox/`，主程序入口为 `dist/502SoonToolbox/502Soon.exe`；安装版输出至 `website/releases/502Soon-Setup-1.3.1.exe`。
 
 ## 官网与反馈
 
