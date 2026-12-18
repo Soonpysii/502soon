@@ -182,7 +182,7 @@
                 </DataGrid>
 
                 <Border x:Name="HistoryPanel" Visibility="Collapsed" HorizontalAlignment="Right" Width="360" Margin="0,10,10,10"
-                        Style="{DynamicResource Soon502.Style.Card}" Background="{DynamicResource Soon502.Style.InteractiveCard}">
+                        Style="{DynamicResource Soon502.Style.Card}" Background="{DynamicResource Soon502.Brush.SurfaceElevated}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
