@@ -3,8 +3,8 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>502Soon.Plugin.IpScannerPro</AssemblyName>
     <RootNamespace>Soon502.Plugin.IpScannerPro</RootNamespace>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <FileVersion>1.0.1.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>

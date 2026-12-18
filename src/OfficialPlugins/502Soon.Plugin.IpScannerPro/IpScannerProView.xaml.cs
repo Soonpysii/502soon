@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -38,7 +39,7 @@ namespace Soon502.Plugin.IpScannerPro
         {
             Id = "502soon.plugin.ip-scanner-pro",
             Name = "网络检索 PRO",
-            Version = "1.0.0",
+            Version = "1.0.1",
             ContractApiVersion = "1.1",
             MinHostVersion = "1.1.0",
             Category = "network",
@@ -246,15 +247,23 @@ namespace Soon502.Plugin.IpScannerPro
                 MessageBox.Show("请先选择本机网卡。", "网络检索 PRO", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-            if (!PcapNative.IsAvailable() && _mode == ScanMode.Full)
+            bool pcapAvailable = PcapNative.IsAvailable();
+            if (!pcapAvailable)
             {
-                MessageBox.Show("全扫档需要安装 Npcap 才能发送原始 ARP 请求。\n\n请先安装 Npcap 后重试。", "未检测到 Npcap", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            if (!PcapNative.IsAvailable() && _mode == ScanMode.Custom && plan.TotalCount > 4096)
-            {
-                MessageBox.Show("未检测到 Npcap，当前降级模式自定义范围最多支持 4096 个地址。", "降级模式限制", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
+                string prompt = _mode == ScanMode.Full
+                    ? "全扫档需要安装 Npcap 才能发送原始 ARP 请求。\n\n是否打开 Npcap 官方下载页面？"
+                    : "未检测到 Npcap，将降级为当前网卡同网段 Ping/SendARP 扫描（不支持任意网段二层 ARP）。\n\n是否打开 Npcap 官方下载页面？";
+                var openDl = MessageBox.Show(prompt, "未检测到 Npcap", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.Yes);
+                if (openDl == MessageBoxResult.Yes)
+                {
+                    try { Process.Start("https://npcap.com/#download"); } catch { }
+                }
+                if (_mode == ScanMode.Full) return;
+                if (_mode == ScanMode.Custom && plan.TotalCount > 4096)
+                {
+                    MessageBox.Show("降级模式自定义范围最多支持 4096 个地址。", "降级模式限制", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
             }
 
             StopScanInternal(false);
@@ -284,7 +293,7 @@ namespace Soon502.Plugin.IpScannerPro
 
             _rawScanner = null;
             bool rawOpened = false;
-            if (PcapNative.IsAvailable())
+            if (pcapAvailable)
             {
                 try
                 {
@@ -313,7 +322,7 @@ namespace Soon502.Plugin.IpScannerPro
             {
                 if (passive)
                 {
-                    int preListenMs = _mode == ScanMode.Quick ? 3000 : 10000;
+                    int preListenMs = 10000;
                     ScanStatusPill.Text = $"被动监听 {preListenMs / 1000}s";
                     await Task.Delay(preListenMs, ct).ConfigureAwait(true);
                 }
@@ -348,7 +357,7 @@ namespace Soon502.Plugin.IpScannerPro
                     await _rawScanner.ScanAsync(targets, (ip, mac, ttl, src) =>
                     {
                         _deviceStore.Observe(new DeviceObservation { Ip = ip, Mac = mac, Source = src, Ttl = ttl });
-                    }, 6000, sent =>
+                    }, _mode == ScanMode.Full ? 50000 : 16000, sent =>
                     {
                         _doneCount = Math.Min(sent, long.MaxValue);
                     }, ct).ConfigureAwait(false);

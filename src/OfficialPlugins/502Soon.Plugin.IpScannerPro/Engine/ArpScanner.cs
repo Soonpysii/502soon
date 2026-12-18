@@ -188,25 +188,35 @@ namespace Soon502.Plugin.IpScannerPro.Engine
         public async Task ScanAsync(IEnumerable<uint> targets, Action<string, string, int, DiscoverySource> onObserved, int ratePerSecond, Action<long> progress, CancellationToken ct)
         {
             if (_handle == IntPtr.Zero) return;
-            int sent = 0;
-            long totalSent = 0;
+            byte[] packet = BuildArpRequest(_localMac, _localIp, "0.0.0.0");
             var sw = Stopwatch.StartNew();
+            long totalSent = 0;
+            int chunk = 0;
+            int chunkSize = ratePerSecond >= 20000 ? 500 : 100;
             foreach (uint ip in targets)
             {
                 if (ct.IsCancellationRequested) break;
-                byte[] packet = BuildArpRequest(_localMac, _localIp, IpMath.ToIpString(ip));
+                packet[38] = (byte)((ip >> 24) & 0xFF);
+                packet[39] = (byte)((ip >> 16) & 0xFF);
+                packet[40] = (byte)((ip >> 8) & 0xFF);
+                packet[41] = (byte)(ip & 0xFF);
                 PcapNative.Send(_handle, packet);
-                sent++;
                 totalSent++;
-                if (sent >= 100)
+                chunk++;
+                if (chunk >= chunkSize)
                 {
-                    sent = 0;
-                    double expectedSec = totalSent / (double)Math.Max(100, ratePerSecond);
-                    double waitMs = expectedSec * 1000.0 - sw.Elapsed.TotalMilliseconds;
-                    if (waitMs > 0) await Task.Delay((int)Math.Min(50, waitMs), ct).ConfigureAwait(false);
+                    chunk = 0;
+                    double targetMs = totalSent * 1000.0 / Math.Max(100, ratePerSecond);
+                    while (!ct.IsCancellationRequested)
+                    {
+                        double remain = targetMs - sw.Elapsed.TotalMilliseconds;
+                        if (remain <= 0.5) break;
+                        if (remain > 3) Thread.Sleep(1);
+                        else Thread.SpinWait(40);
+                    }
                     progress?.Invoke(totalSent);
+                    if ((totalSent & 0x1FFF) == 0) await Task.Yield();
                 }
-                if ((totalSent & 0xFF) == 0) await Task.Yield();
             }
             progress?.Invoke(totalSent);
         }

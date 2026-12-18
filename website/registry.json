@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  1,
     "contractApiVersion":  "1.1",
-    "updatedAt":  "2026-12-18 15:20:16",
+    "updatedAt":  "2026-12-18 15:28:35",
     "hostLatestVersion":  "1.3.2",
     "hostContractApiVersion":  "1.1",
     "hostDownloadUrl":  "releases/502Soon-1.3.2-win-net48.zip",
@@ -97,7 +97,7 @@
                     {
                         "id":  "502soon.plugin.ip-scanner-pro",
                         "name":  "网络检索 PRO",
-                        "version":  "1.0.0",
+                        "version":  "1.0.1",
                         "contractApiVersion":  "1.1",
                         "minHostVersion":  "1.1.0",
                         "category":  "network",
@@ -107,9 +107,9 @@
                         "dependencies":  [
 
                                          ],
-                        "downloadUrl":  "packages/502soon.plugin.ip-scanner-pro-1.0.0.spkg",
-                        "sha256":  "bfc4ee5ec76488fef447aa6a22a6baaa3c1ed2bfeef6edb86c87ead7f6da20fd",
-                        "sizeBytes":  664084
+                        "downloadUrl":  "packages/502soon.plugin.ip-scanner-pro-1.0.1.spkg",
+                        "sha256":  "c4fce32b4645c4985667570e7918002b12f0ce4db7c46643e8f16c777ea685d5",
+                        "sizeBytes":  664300
                     },
                     {
                         "id":  "502soon.plugin.modbus-client",
