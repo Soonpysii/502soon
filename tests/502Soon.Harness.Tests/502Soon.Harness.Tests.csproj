@@ -19,6 +19,7 @@
     <ProjectReference Include="..\..\src\Core\502Soon.Harness.Abstractions\502Soon.Harness.Abstractions.csproj" />
     <ProjectReference Include="..\..\src\Core\502Soon.Harness.Core\502Soon.Harness.Core.csproj" />
     <ProjectReference Include="..\..\src\OfficialPlugins\502Soon.Plugin.IpScanner\502Soon.Plugin.IpScanner.csproj" />
+    <ProjectReference Include="..\..\src\OfficialPlugins\502Soon.Plugin.IpScannerPro\502Soon.Plugin.IpScannerPro.csproj" />
     <ProjectReference Include="..\..\src\OfficialPlugins\502Soon.Plugin.EtherNetIp\502Soon.Plugin.EtherNetIp.csproj" />
     <ProjectReference Include="..\..\src\OfficialPlugins\502Soon.Plugin.AirDrop\502Soon.Plugin.AirDrop.csproj" />
     <ProjectReference Include="..\..\src\Core\Sy.Communication\Sy.Communication.csproj">

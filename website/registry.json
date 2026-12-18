@@ -1,16 +1,13 @@
 ﻿{
     "schemaVersion":  1,
     "contractApiVersion":  "1.1",
-    "updatedAt":  "2026-12-17 23:12:18",
+    "updatedAt":  "2026-12-18 15:16:36",
     "hostLatestVersion":  "1.3.2",
     "hostContractApiVersion":  "1.1",
     "hostDownloadUrl":  "releases/502Soon-1.3.2-win-net48.zip",
     "hostSha256":  "af47c203e4500e83fe7f156c3ec4555fdb99a335e031ec14c280715432348c89",
     "hostSizeBytes":  1380007,
     "hostReleaseNotes":  "官网与插件源迁移至 502soon.com；关于页新增官方插件源入口与作者 SoonpySii；默认自带串口调试、网口调试、隔空快传、网络检索 4 个内置工具",
-    "hostInstallerUrl":  "releases/502Soon-Setup-1.3.2.exe",
-    "hostInstallerSha256":  "0d35fbb033141c7141bc0b4accf99bc36384f5c325feafdafdc99e04ebe00c43",
-    "hostInstallerSizeBytes":  1448448,
     "plugins":  [
                     {
                         "id":  "502soon.plugin.airdrop",
@@ -96,6 +93,23 @@
                         "downloadUrl":  "packages/502soon.plugin.ip-scanner-1.0.4.spkg",
                         "sha256":  "abf461ac3c26b6e7eb769486d9ed2732c187cfc64b48e409f641e19b8703400b",
                         "sizeBytes":  623714
+                    },
+                    {
+                        "id":  "502soon.plugin.ip-scanner-pro",
+                        "name":  "网络检索 PRO",
+                        "version":  "1.0.0",
+                        "contractApiVersion":  "1.1",
+                        "minHostVersion":  "1.1.0",
+                        "category":  "network",
+                        "summary":  "局域网二层 ARP 扫描、任意网段发现、EtherNet/IP 与 mDNS 被动监听、IP 冲突检测、设备角色识别与历史导出",
+                        "author":  "502Soon",
+                        "iconGlyph":  "radar",
+                        "dependencies":  [
+
+                                         ],
+                        "downloadUrl":  "packages/502soon.plugin.ip-scanner-pro-1.0.0.spkg",
+                        "sha256":  "a7898413c1d445a97bee2e620c6bbc6bf64bbd519b7d77ac6fc4cc2becf0cb73",
+                        "sizeBytes":  664090
                     },
                     {
                         "id":  "502soon.plugin.modbus-client",
@@ -284,5 +298,8 @@
                         "sha256":  "fe13a07934a80fce702bb2eb4be79144ae5666d62424297cc74be6c71aa3021a",
                         "sizeBytes":  14478
                     }
-                ]
+                ],
+    "hostInstallerUrl":  "releases/502Soon-Setup-1.3.2.exe",
+    "hostInstallerSha256":  "0d35fbb033141c7141bc0b4accf99bc36384f5c325feafdafdc99e04ebe00c43",
+    "hostInstallerSizeBytes":  1448448
 }

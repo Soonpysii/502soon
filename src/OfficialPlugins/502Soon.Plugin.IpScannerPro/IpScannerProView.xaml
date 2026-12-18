@@ -1,0 +1,219 @@
+<UserControl x:Class="Soon502.Plugin.IpScannerPro.IpScannerProView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Soon502.UI.Kit;assembly=502Soon.UI.Kit"
+             xmlns:kit="clr-namespace:Soon502.UI.Kit.Controls;assembly=502Soon.UI.Kit"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{DynamicResource Soon502.Style.ToolbarCard}" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="本机网卡" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <kit:NicSelectorControl x:Name="NicSelector" Width="230" Margin="0,0,10,0" />
+                        <TextBlock Text="范围" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <ComboBox x:Name="CmbMode" Width="92" Margin="0,0,10,0" SelectionChanged="OnModeChanged">
+                            <ComboBoxItem Content="快速" Tag="quick" IsSelected="True" />
+                            <ComboBoxItem Content="全扫" Tag="full" />
+                            <ComboBoxItem Content="自定义" Tag="custom" />
+                        </ComboBox>
+                        <TextBox x:Name="TxtRange" Width="220" Text="192.168.0.0/16" TextChanged="OnRangeTextChanged" />
+                    </WrapPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                        <Button x:Name="BtnScan" Content="开始扫描" Style="{DynamicResource Soon502.Style.Button.Primary}" Margin="0,0,6,0" Click="OnScanClick" />
+                        <Button x:Name="BtnStop" Content="停止" IsEnabled="False" Style="{DynamicResource Soon502.Style.Button.Danger}" Margin="0,0,6,0" Click="OnStopClick" />
+                        <Button Content="导出 CSV" Style="{DynamicResource Soon502.Style.Button.Secondary}" Margin="0,0,6,0" Click="OnExportClick" />
+                        <Button x:Name="BtnHistory" Content="历史" Style="{DynamicResource Soon502.Style.Button.Secondary}" Click="OnToggleHistoryClick" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                        <CheckBox x:Name="ChkPassive" Content="被动监听(EIP/mDNS/ARP)" IsChecked="True" Margin="0,0,14,0" />
+                        <CheckBox x:Name="ChkProbePorts" Content="探测工控端口" IsChecked="True" Margin="0,0,14,0" />
+                        <CheckBox x:Name="ChkResolveHost" Content="反查主机名" IsChecked="True" Margin="0,0,14,0" />
+                        <CheckBox x:Name="ChkConflictOnly" Content="仅看冲突" Checked="OnFilterChanged" Unchecked="OnFilterChanged" Margin="0,0,14,0" />
+                        <CheckBox x:Name="ChkFavoritesOnly" Content="仅看收藏" Checked="OnFilterChanged" Unchecked="OnFilterChanged" />
+                    </WrapPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <TextBlock Text="过滤" Style="{DynamicResource Soon502.Style.FieldLabel}" />
+                        <TextBox x:Name="TxtFilter" Width="170" ToolTip="按 IP / MAC / 厂商 / 角色 / 主机名 / 端口筛选" TextChanged="OnFilterChanged" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{DynamicResource Soon502.Style.DataSurface}">
+            <Grid>
+                <DataGrid x:Name="ResultsGrid" BorderThickness="0" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ContextMenuOpening="OnGridContextMenuOpening">
+                    <DataGrid.ContextMenu>
+                        <ContextMenu x:Name="RowContextMenu" />
+                    </DataGrid.ContextMenu>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="ToolTip" Value="{Binding ConflictText}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsConflict}" Value="True">
+                                    <Setter Property="Background" Value="#22EF4444" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.Danger}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="状态" Width="76" MinWidth="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="7,2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            BorderThickness="1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#1A10B981" />
+                                                <Setter Property="BorderBrush" Value="#4510B981" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsConflict}" Value="True">
+                                                        <Setter Property="Background" Value="#22EF4444" />
+                                                        <Setter Property="BorderBrush" Value="#66EF4444" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding StatusText}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.Success}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsConflict}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.Danger}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="IP 地址" Binding="{Binding Ip}" Width="136" MinWidth="122">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="FontSize" Value="12.5" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="MAC 地址" Binding="{Binding Mac}" Width="170" MinWidth="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.TextSecondary}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="厂商" Binding="{Binding Vendor}" Width="180" MinWidth="130">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="ToolTip" Value="{Binding Vendor}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="设备类型" Binding="{Binding DeviceRole}" Width="120" MinWidth="90" />
+                        <DataGridTextColumn Header="主机名" Binding="{Binding HostName}" Width="130" MinWidth="90">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="ToolTip" Value="{Binding HostName}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.TextSecondary}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="开放端口" Binding="{Binding OpenPorts}" Width="150" MinWidth="100">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{DynamicResource Soon502.Font.Mono}" />
+                                    <Setter Property="FontSize" Value="11.5" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Soon502.Brush.BrandOrange}" />
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="ToolTip" Value="{Binding OpenPorts}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="EIP 型号" Binding="{Binding EipProduct}" Width="150" MinWidth="100">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="ToolTip" Value="{Binding EipProduct}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="延迟" Binding="{Binding LatencyText}" Width="68" MinWidth="56" />
+                        <DataGridTextColumn Header="来源" Binding="{Binding SourceText}" Width="110" MinWidth="80" />
+                        <DataGridTextColumn Header="首次" Binding="{Binding FirstSeenText}" Width="74" MinWidth="60" />
+                        <DataGridTextColumn Header="最后" Binding="{Binding LastSeenText}" Width="74" MinWidth="60" />
+                        <DataGridTextColumn Header="收藏" Binding="{Binding FavoriteStar}" Width="46" MinWidth="40" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Border x:Name="HistoryPanel" Visibility="Collapsed" HorizontalAlignment="Right" Width="360" Margin="0,10,10,10"
+                        Style="{DynamicResource Soon502.Style.Card}" Background="{DynamicResource Soon502.Style.InteractiveCard}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,8">
+                            <TextBlock Text="扫描历史" FontSize="{DynamicResource Soon502.FontSize.Md}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Content="关闭" HorizontalAlignment="Right" Style="{DynamicResource Soon502.Style.Button.Ghost}" Click="OnCloseHistoryClick" />
+                        </Grid>
+                        <ListBox x:Name="HistoryList" Grid.Row="1" DisplayMemberPath="Summary" SelectionChanged="OnHistorySelectionChanged"
+                                 Background="Transparent" BorderThickness="0" />
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                            <Button Content="载入记录" Style="{DynamicResource Soon502.Style.Button.Secondary}" Margin="0,0,6,0" Click="OnLoadHistoryClick" />
+                            <Button Content="导出所选" Style="{DynamicResource Soon502.Style.Button.Primary}" Click="OnExportSelectedHistoryClick" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{DynamicResource Soon502.Style.ToolbarCard}" Padding="10,6" Margin="0,8,0,0">
+            <DockPanel>
+                <ProgressBar x:Name="ScanProgress" DockPanel.Dock="Right" Width="200" Height="6" Minimum="0" Maximum="100" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:LiveStatusPill x:Name="ScanStatusPill" Status="Idle" Text="就绪" Margin="0,0,10,0" />
+                    <TextBlock x:Name="TxtSummary" FontFamily="{DynamicResource Soon502.Font.Mono}" FontSize="11.5"
+                               Foreground="{DynamicResource Soon502.Brush.TextSecondary}" VerticalAlignment="Center"
+                               Text="选择网卡与范围后开始扫描" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

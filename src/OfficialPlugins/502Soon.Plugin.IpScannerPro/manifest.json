@@ -1,0 +1,14 @@
+{
+  "id": "502soon.plugin.ip-scanner-pro",
+  "name": "网络检索 PRO",
+  "version": "1.0.0",
+  "contractApiVersion": "1.1",
+  "minHostVersion": "1.1.0",
+  "category": "network",
+  "author": "502Soon",
+  "iconGlyph": "radar",
+  "description": "局域网二层 ARP 扫描、任意网段发现、EtherNet/IP 与 mDNS 被动监听、IP 冲突检测、设备角色识别与历史导出",
+  "entryAssembly": "502Soon.Plugin.IpScannerPro.dll",
+  "entryType": "Soon502.Plugin.IpScannerPro.IpScannerProPlugin",
+  "dependencies": []
+}

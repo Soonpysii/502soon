@@ -55,6 +55,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sy.Communication", "src\Cor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "502Soon.Plugin.AirDrop", "src\OfficialPlugins\502Soon.Plugin.AirDrop\502Soon.Plugin.AirDrop.csproj", "{DA0EC914-3529-405B-AE97-92D8BC32DDA7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "502Soon.Plugin.IpScannerPro", "src\OfficialPlugins\502Soon.Plugin.IpScannerPro\502Soon.Plugin.IpScannerPro.csproj", "{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -305,6 +307,18 @@ Global
 		{DA0EC914-3529-405B-AE97-92D8BC32DDA7}.Release|x64.Build.0 = Release|Any CPU
 		{DA0EC914-3529-405B-AE97-92D8BC32DDA7}.Release|x86.ActiveCfg = Release|Any CPU
 		{DA0EC914-3529-405B-AE97-92D8BC32DDA7}.Release|x86.Build.0 = Release|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Debug|x64.Build.0 = Debug|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Debug|x86.Build.0 = Debug|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Release|x64.ActiveCfg = Release|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Release|x64.Build.0 = Release|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Release|x86.ActiveCfg = Release|Any CPU
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -334,5 +348,6 @@ Global
 		{32DBB776-F66E-4BD3-8851-A8732F827025} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{CA3F654F-7D99-4572-B48C-E98876CD1537} = {8D626EA8-CB54-BC41-363A-217881BEBA6E}
 		{DA0EC914-3529-405B-AE97-92D8BC32DDA7} = {80897E62-F08F-0895-8F99-0B63C2605DAB}
+		{7493FBFF-D50C-4079-8CBD-35DB0CF3448E} = {80897E62-F08F-0895-8F99-0B63C2605DAB}
 	EndGlobalSection
 EndGlobal
